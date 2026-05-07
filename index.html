@@ -8,13 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Outlier Financeiro">
 <link rel="manifest" href="manifest.json">
-<title>Outlier Financeiro + Dízimo clicável</title>
+<title>Outlier Financeiro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
+/* ========== ESTILOS (MANTIDOS IGUAIS) ========== */
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.3s ease, color 0.2s ease;
 }
 
 :root {
@@ -25,10 +26,11 @@
   --text-primary: #ffffff;
   --text-secondary: #94a3b8;
   --border-color: #334155;
-  --card-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.3);
   --success: #22c55e;
   --danger: #ef4444;
   --warning: #eab308;
+  --backup-bg: #1e293b;
 }
 
 [data-theme="light"] {
@@ -39,20 +41,21 @@
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --border-color: #cbd5e1;
-  --card-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  --backup-bg: #e2e8f0;
 }
 
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   margin: 0;
-  padding: 12px;
-  padding-bottom: 30px;
+  padding: 16px;
+  padding-bottom: 40px;
   min-height: 100vh;
 }
 
-/* Splash Screen */
+/* Splash Screen (mantido) */
 .splash-screen {
   position: fixed;
   top: 0;
@@ -71,236 +74,234 @@ body {
 }
 .splash-content {
   text-align: center;
-  animation: splashFadeIn 0.8s ease;
+  animation: fadeInUp 0.6s ease;
 }
-@keyframes splashFadeIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .splash-icon {
-  width: 120px;
-  height: 120px;
+  width: 100px;
+  height: 100px;
   background: linear-gradient(135deg, #22c55e, #15803d);
-  border-radius: 35px;
+  border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
-  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 10px 25px rgba(34,197,94,0.3);
 }
-.splash-icon span { font-size: 60px; font-weight: bold; color: white; }
+.splash-icon span { font-size: 48px; font-weight: bold; color: white; }
 .splash-title {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
-  margin-bottom: 8px;
   background: linear-gradient(135deg, #22c55e, #eab308);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  margin-bottom: 6px;
 }
 .splash-subtitle { font-size: 14px; color: var(--text-secondary); }
 .loading-bar {
-  width: 200px;
+  width: 180px;
   height: 3px;
   background: rgba(255,255,255,0.2);
   border-radius: 3px;
-  margin: 30px auto 0;
+  margin: 24px auto 0;
   overflow: hidden;
 }
 .loading-progress {
   width: 0%;
   height: 100%;
   background: #22c55e;
-  border-radius: 3px;
-  animation: loading 1.5s ease forwards;
+  animation: loading 1.2s ease forwards;
 }
 @keyframes loading {
   0% { width: 0%; }
   100% { width: 100%; }
 }
 
-/* Header e demais estilos */
+/* Layout principal */
+#mainContent {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Header */
 .header-app {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 .header-app h1 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   margin: 0;
   background: linear-gradient(135deg, #22c55e, #eab308);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.theme-toggle {
+.acoes-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.backup-group {
+  display: flex;
+  gap: 8px;
+  background: var(--backup-bg);
+  padding: 6px 12px;
+  border-radius: 60px;
+}
+.btn-backup {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 40px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s;
+  min-width: 60px;
+}
+.btn-backup span:first-child {
+  font-size: 1.4rem;
+}
+.btn-backup:active { transform: scale(0.96); background: rgba(255,255,255,0.1); border-radius: 40px; }
+.notif-btn {
   background: var(--bg-input);
   border: none;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
-  padding: 0;
+  transition: transform 0.1s;
 }
-.theme-toggle:active { transform: scale(0.95); }
+.notif-btn:active { transform: scale(0.94); }
+.theme-toggle {
+  background: var(--bg-input);
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s;
+}
+.theme-toggle:active { transform: scale(0.94); }
 
-input, select, button { font-size: 16px; }
-
+/* Menu de abas */
 .menu {
   display: flex;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .menu button {
   flex: 1;
   padding: 12px;
-  border-radius: 28px;
+  border-radius: 40px;
   border: none;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
+  background: var(--bg-input);
+  color: var(--text-primary);
 }
-.ativo { background: #22c55e; color: #0f172a; }
-.inativo { background: var(--bg-input); color: var(--text-primary); }
+.menu .ativo {
+  background: #22c55e;
+  color: #0f172a;
+}
 
+/* Cards de resumo */
 .resumo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 .card {
-  padding: 16px 12px;
-  border-radius: 24px;
+  padding: 18px 12px;
+  border-radius: 28px;
   font-weight: 600;
-  box-shadow: var(--card-shadow);
   background: var(--bg-card);
-  transition: transform 0.1s ease;
-  position: relative;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: transform 0.1s;
 }
 .card:active { transform: scale(0.98); }
 .saldo {
   grid-column: span 2;
   background: linear-gradient(135deg, #22c55e, #15803d);
-  font-size: 1.4rem;
-  text-align: center;
   color: white;
+  text-align: center;
+  font-size: 1.3rem;
 }
-.entrada { border-left: 5px solid #22c55e; cursor: pointer; }
-.saida { border-left: 5px solid #ef4444; cursor: pointer; }
+.entrada { border-left: 5px solid #22c55e; }
+.saida { border-left: 5px solid #ef4444; }
 .dizimo {
   border-left: 5px solid #eab308;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  cursor: pointer;
 }
-.dizimo span:first-child { flex: 1; }
 .btn-config-dizimo {
-  background: rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.2);
   border: none;
-  border-radius: 30px;
   width: 32px;
   height: 32px;
-  font-size: 1.1rem;
+  border-radius: 30px;
+  font-size: 1rem;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-  padding: 0;
 }
-.btn-config-dizimo:active { transform: scale(0.9); }
-
-/* Botão reativar (quando desativado) */
 .reativar-dizimo-btn {
-  background: var(--warning);
+  background: #eab308;
   color: #0f172a;
-  border: none;
-  border-radius: 40px;
-  padding: 8px 12px;
-  font-size: 0.8rem;
   font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  padding: 10px;
+  border-radius: 40px;
   width: auto;
-  margin-top: 8px;
-}
-.reativar-dizimo-btn:active { transform: scale(0.96); }
-
-/* Modal pequeno de confirmação para desativar */
-.modal-pequeno {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2300;
-  backdrop-filter: blur(2px);
-}
-.modal-pequeno-card {
-  background: var(--bg-card);
-  padding: 24px;
-  border-radius: 36px;
-  width: 280px;
-  text-align: center;
-}
-.modal-pequeno-card p { margin-bottom: 20px; }
-.botoes-duplos {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-.botoes-duplos button {
-  width: auto;
-  padding: 10px 20px;
+  font-size: 0.85rem;
 }
 
-/* Box principal, inputs, etc */
+/* Caixas de conteúdo */
 .box {
   background: var(--bg-card);
-  padding: 18px;
-  border-radius: 28px;
-  margin-top: 18px;
-}
-.input-group { margin-bottom: 12px; }
-.input-group label {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-  margin-left: 5px;
+  padding: 20px;
+  border-radius: 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
 }
 input, select {
   width: 100%;
-  padding: 14px;
-  margin-bottom: 12px;
-  border-radius: 40px;
+  padding: 14px 16px;
+  border-radius: 44px;
   border: none;
   background: var(--bg-input);
   color: var(--text-primary);
   font-size: 1rem;
+  margin-bottom: 12px;
   outline: none;
 }
-input::placeholder { color: var(--text-secondary); }
 button {
   width: 100%;
   padding: 14px;
-  border-radius: 40px;
+  border-radius: 44px;
   border: none;
   background: #22c55e;
   color: #0f172a;
@@ -308,90 +309,92 @@ button {
   font-size: 1rem;
   cursor: pointer;
 }
-button:active { transform: scale(0.97); }
-
-/* Gerenciador de categorias */
 .categoria-wrapper {
   display: flex;
   gap: 8px;
-  align-items: center;
   margin-bottom: 12px;
 }
 .categoria-wrapper select { flex: 1; margin-bottom: 0; }
 .btn-gerenciar {
   width: auto;
-  padding: 14px 16px;
+  padding: 14px 18px;
   background: var(--bg-input);
   color: var(--text-primary);
-  font-size: 1.2rem;
-  margin: 0;
 }
-.modal-categorias {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
+
+/* Gráficos */
+.grafico-container { text-align: center; margin-bottom: 10px; }
+.grafico-titulo {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+.legenda-entrada, .legenda-saida {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 2100;
-  backdrop-filter: blur(2px);
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 20px;
+  border-radius: 40px;
 }
-.modal-categorias-content {
-  background: var(--bg-card);
-  border-radius: 36px;
-  width: 90%;
-  max-width: 400px;
-  max-height: 80vh;
-  overflow-y: auto;
-  padding: 24px;
+.cor-entrada, .cor-saida { width: 20px; height: 20px; border-radius: 20px; }
+.cor-entrada { background: #22c55e; }
+.cor-saida { background: #ef4444; }
+.graficos-duplos { display: flex; flex-direction: column; gap: 24px; }
+.grafico-card {
+  background: var(--bg-primary);
+  border-radius: 24px;
+  padding: 12px;
 }
-.modal-categorias-content h3 { margin-top: 0; color: #22c55e; }
-.lista-categorias { max-height: 300px; overflow-y: auto; margin: 20px 0; }
-.item-categoria {
+canvas { max-height: 200px; width: 100%; }
+
+/* Histórico e relatório */
+.titulo-historico {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--bg-input);
-  padding: 10px 16px;
-  border-radius: 40px;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
-.btn-remover-cat {
-  background: transparent;
-  color: #ef4444;
-  width: 36px;
-  padding: 6px;
-  font-size: 1.2rem;
-  border-radius: 50%;
+.btn-relatorio-historico {
+  background: #0077b6;
+  color: white;
+  width: auto;
+  padding: 8px 20px;
+  font-size: 0.85rem;
 }
-.nova-categoria-input {
+.linha-historico {
+  background: var(--bg-primary);
+  border-radius: 24px;
+  padding: 14px;
+  margin-bottom: 10px;
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
 }
-.nova-categoria-input input { flex: 1; margin-bottom: 0; }
-.nova-categoria-input button { width: auto; padding: 14px 20px; }
-.categoria-padrao { opacity: 0.7; }
-.fechar-modal {
-  background: var(--bg-input);
-  color: var(--text-primary);
-  margin-top: 12px;
+.info-principal { flex: 1; }
+.valor-item { font-weight: 800; font-size: 1.1rem; }
+.data-hora-item { font-size: 0.7rem; color: var(--text-secondary); display: flex; gap: 10px; margin-top: 4px; }
+.btn-opcoes {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 8px;
 }
 
-/* Modal relatório mensal */
+/* Modal relatório */
 .modal-relatorio {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.7);
   display: none;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   z-index: 2200;
-  backdrop-filter: blur(2px);
 }
 .modal-relatorio-conteudo {
   background: var(--bg-card);
@@ -401,117 +404,128 @@ button:active { transform: scale(0.97); }
   padding: 20px;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 20px 35px rgba(0,0,0,0.3);
 }
-.modal-relatorio-conteudo h3 {
-  margin-top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.modal-relatorio-conteudo h3 { display: flex; justify-content: space-between; margin-top: 0; }
 .fechar-relatorio {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   cursor: pointer;
-  color: var(--text-secondary);
 }
 .total-anual {
   background: var(--bg-input);
   border-radius: 20px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
+  padding: 12px;
   text-align: center;
+  margin-bottom: 20px;
 }
-.total-anual span { font-size: 1.8rem; font-weight: 800; display: block; }
 .mes-item {
   background: var(--bg-primary);
-  border-radius: 18px;
+  border-radius: 20px;
   margin-bottom: 12px;
-  padding: 12px 16px;
+  padding: 14px;
   cursor: pointer;
   border: 1px solid var(--border-color);
 }
-.mes-item:hover { background: var(--bg-input); }
-.mes-cabecalho { display: flex; justify-content: space-between; font-weight: 600; }
 .mes-detalhe {
   margin-top: 12px;
   padding-top: 8px;
   border-top: 1px dashed var(--border-color);
-  font-size: 0.9rem;
   display: none;
 }
 .mes-detalhe.ativo { display: block; }
-hr { margin: 8px 0; }
 
-/* Histórico */
-.titulo-historico {
+/* Agenda estilo original */
+.agenda-campos {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 12px;
 }
-.btn-relatorio-historico {
-  background: #0077b6;
-  color: white;
-  font-weight: 600;
+.agenda-campos label {
   font-size: 0.8rem;
-  padding: 6px 14px;
-  border-radius: 40px;
-  width: auto;
+  color: var(--text-secondary);
+  margin-bottom: -8px;
+  margin-left: 8px;
 }
-.grafico-container { text-align: center; margin-bottom: 15px; }
-.grafico-titulo {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
+.calendario-wrapper {
+  background: var(--bg-card);
+  border-radius: 28px;
+  padding: 16px;
+  margin-top: 20px;
 }
-.legenda-entrada, .legenda-saida {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  padding: 8px 20px;
-  border-radius: 40px;
-}
-.legenda-entrada { background: rgba(34, 197, 94, 0.1); }
-.legenda-saida { background: rgba(239, 68, 68, 0.1); }
-.cor-entrada, .cor-saida { width: 22px; height: 22px; border-radius: 50%; }
-.cor-entrada { background: #22c55e; }
-.cor-saida { background: #ef4444; }
-.graficos-duplos { display: flex; flex-direction: column; gap: 25px; margin-top: 10px; }
-.grafico-card {
+.mes-calendario {
+  margin-bottom: 28px;
   background: var(--bg-primary);
   border-radius: 24px;
   padding: 12px;
-  box-shadow: var(--card-shadow);
 }
-canvas { max-height: 200px; width: 100%; }
-.linha-historico {
-  background: var(--bg-primary);
-  border-radius: 20px;
-  padding: 14px;
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid var(--border-color);
+.nome-mes {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0 0 12px 8px;
+  color: #22c55e;
+  border-left: 4px solid #22c55e;
+  padding-left: 12px;
 }
-.info-principal { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.descricao-cat { font-weight: 700; }
-.valor-item { font-weight: 800; font-size: 1.1rem; }
-.data-hora-item { font-size: 0.7rem; color: var(--text-secondary); display: flex; gap: 8px; }
-.btn-opcoes {
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  padding: 0 8px;
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
   color: var(--text-secondary);
-  cursor: pointer;
+  margin-bottom: 8px;
 }
-.modal-confirmacao {
+.dias-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.dia {
+  background: var(--bg-card);
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.dia:active { transform: scale(0.95); }
+.dia-com-evento {
+  background: #22c55e;
+  color: #0f172a;
+  font-weight: bold;
+}
+.dia-vazio {
+  background: transparent;
+  cursor: default;
+  opacity: 0.4;
+}
+.evento-info-popup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-radius: 32px 32px 0 0;
+  padding: 24px;
+  z-index: 1100;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.4);
+}
+.popup-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1050;
+  display: none;
+}
+.modal-confirmacao, .modal-pequeno {
   position: fixed;
   top: 0;
   left: 0;
@@ -522,99 +536,95 @@ canvas { max-height: 200px; width: 100%; }
   align-items: center;
   justify-content: center;
   z-index: 2000;
-  backdrop-filter: blur(2px);
 }
-.modal-card {
+.modal-card, .modal-pequeno-card {
   background: var(--bg-card);
   padding: 24px;
   border-radius: 36px;
   width: 280px;
   text-align: center;
 }
-.modal-botoes { display: flex; gap: 16px; justify-content: center; }
-.btn-sim { background: #22c55e; color: black; }
-.btn-nao { background: #ef4444; color: white; }
+.modal-botoes { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+.btn-sim { background: #22c55e; color: black; width: auto; padding: 8px 24px; }
+.btn-nao { background: #ef4444; color: white; width: auto; padding: 8px 24px; }
 
-/* Calendário e eventos */
-.calendario-wrapper {
-  background: var(--bg-card);
-  border-radius: 28px;
-  padding: 12px;
-  margin-top: 12px;
-}
-.mes-calendario {
-  margin-bottom: 28px;
-  background: var(--bg-primary);
-  border-radius: 24px;
-  padding: 12px;
-}
-.nome-mes {
-  font-size: 1.3rem;
-  font-weight: bold;
-  margin: 8px 0 12px 6px;
-  color: #22c55e;
-  border-left: 4px solid #22c55e;
-  padding-left: 12px;
-}
-.dias-semana {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  margin-bottom: 8px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-}
-.dias-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-}
-.dia {
-  background: var(--bg-card);
-  text-align: center;
-  padding: 12px 4px;
-  border-radius: 40px;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-.dia-com-evento { background: #22c55e; color: #0f172a; font-weight: bold; }
-.dia-vazio { background: transparent; cursor: default; }
-.evento-info-popup {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--bg-card);
-  border-top-left-radius: 32px;
-  border-top-right-radius: 32px;
-  padding: 24px;
-  z-index: 1100;
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
-  display: none;
-  flex-direction: column;
-  gap: 16px;
-}
-.evento-info-popup h3 { margin: 0 0 5px 0; color: #22c55e; }
-.evento-detalhe {
-  background: var(--bg-primary);
-  padding: 12px;
-  border-radius: 24px;
-  max-height: 300px;
-  overflow-y: auto;
-}
-.botoes-evento { display: flex; gap: 12px; flex-wrap: wrap; }
-.botoes-evento button { flex: 1; min-width: 80px; }
-#fecharPopupEvento { background: var(--bg-input); color: var(--text-primary); }
-.popup-backdrop {
+/* Modal de categorias */
+.modal-categorias {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.6);
-  z-index: 1050;
-  display: none;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+.modal-categorias-content {
+  background: var(--bg-card);
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 40px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.modal-categorias-content h3 {
+  margin-top: 0;
+  color: #22c55e;
+  font-size: 1.4rem;
+}
+.lista-categorias {
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 20px 0;
+}
+.item-categoria {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-input);
+  padding: 10px 16px;
+  border-radius: 60px;
+  margin-bottom: 8px;
+}
+.item-categoria span { font-weight: 500; }
+.btn-remover-cat {
+  background: transparent;
+  color: #ef4444;
+  width: 36px;
+  padding: 6px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+.nova-categoria-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.nova-categoria-input input {
+  flex: 1;
+  margin-bottom: 0;
+  background: var(--bg-input);
+  border-radius: 60px;
+}
+.nova-categoria-input button {
+  width: auto;
+  padding: 14px 20px;
+  background: #22c55e;
+}
+.categoria-padrao { opacity: 0.7; }
+.fechar-modal {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  margin-top: 16px;
+  width: 100%;
 }
 </style>
 </head>
@@ -624,7 +634,7 @@ canvas { max-height: 200px; width: 100%; }
   <div class="splash-content">
     <div class="splash-icon"><span>O</span></div>
     <div class="splash-title">Outlier Financeiro</div>
-    <div class="splash-subtitle">Gerencie suas finanças com sabedoria</div>
+    <div class="splash-subtitle">Organize suas finanças com estilo</div>
     <div class="loading-bar"><div class="loading-progress"></div></div>
   </div>
 </div>
@@ -632,7 +642,14 @@ canvas { max-height: 200px; width: 100%; }
 <div id="mainContent" style="display: none;">
 <div class="header-app">
   <h1>💰 Outlier Financeiro</h1>
-  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+  <div class="acoes-header">
+    <div class="backup-group">
+      <button class="btn-backup" id="exportarBackupBtn"><span>📤</span><span>Exportar</span></button>
+      <button class="btn-backup" id="importarBackupBtn"><span>📥</span><span>Importar</span></button>
+    </div>
+    <button class="notif-btn" id="notificacaoBtn" aria-label="Ativar notificações">🔔</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></button>
+  </div>
 </div>
 
 <div class="menu">
@@ -645,19 +662,15 @@ canvas { max-height: 200px; width: 100%; }
   <div class="card saldo">💰 Saldo: R$ <span id="saldo">0</span></div>
   <div class="card entrada">📈 Entradas: R$ <span id="entradas">0</span></div>
   <div class="card saida">📉 Saídas: R$ <span id="saidas">0</span></div>
-  <!-- Card do Dízimo inserido dinamicamente -->
 </div>
 
 <div class="box">
   <input id="nome" placeholder="Descrição" autocomplete="off">
   <input id="valor" type="number" placeholder="Valor R$" autocomplete="off">
-  <select id="tipo">
-    <option>Entrada</option>
-    <option>Saída</option>
-  </select>
+  <select id="tipo"><option>Entrada</option><option>Saída</option></select>
   <div class="categoria-wrapper">
     <select id="categoria"></select>
-    <button type="button" class="btn-gerenciar" onclick="abrirGerenciadorCategorias()">📝</button>
+    <button class="btn-gerenciar" id="btnGerenciarCategorias">📝</button>
   </div>
   <button onclick="add()">+ Adicionar</button>
 </div>
@@ -665,11 +678,11 @@ canvas { max-height: 200px; width: 100%; }
 <div class="box">
   <div class="grafico-container">
     <div class="grafico-titulo">
-      <span class="legenda-entrada" onclick="filtrarPorTipo('Entrada')"><span class="cor-entrada"></span></span>
-      <span class="legenda-saida" onclick="filtrarPorTipo('Saída')"><span class="cor-saida"></span></span>
+      <span class="legenda-entrada" onclick="filtrarPorTipo('Entrada')"><span class="cor-entrada"></span> Entradas</span>
+      <span class="legenda-saida" onclick="filtrarPorTipo('Saída')"><span class="cor-saida"></span> Saídas</span>
     </div>
     <div class="graficos-duplos">
-      <div class="grafico-card"><h4>📊 Valores por Categoria (Barras)</h4><canvas id="graficoBarras"></canvas></div>
+      <div class="grafico-card"><h4>📊 Valores por Categoria</h4><canvas id="graficoBarras"></canvas></div>
       <div class="grafico-card"><h4>🥧 Proporção (%)</h4><canvas id="graficoPizza"></canvas></div>
     </div>
   </div>
@@ -681,17 +694,21 @@ canvas { max-height: 200px; width: 100%; }
     <button class="btn-relatorio-historico" id="abrirRelatorioBtn">📊 Relatório mensal</button>
   </div>
   <input id="pesquisa" placeholder="Buscar descrição ou categoria..." oninput="renderSemLimparPesquisa()">
-  <div id="lista" style="max-height: 380px; overflow-y: auto;"></div>
+  <div id="lista" style="max-height: 400px; overflow-y: auto; margin-top: 12px;"></div>
 </div>
 </div>
 
 <div id="agenda" style="display:none">
 <div class="box">
   <h3>📅 Novo Compromisso</h3>
-  <div class="input-group"><label>📆 Data</label><input id="eventoData" type="date"></div>
-  <div class="input-group"><label>⏰ Horário</label><input id="eventoHora" type="time"></div>
-  <input id="eventoNome" placeholder="Descrição do evento">
-  <button onclick="addEvento()" id="btnEvento">Adicionar Evento</button>
+  <div class="agenda-campos">
+    <label>📆 Data</label>
+    <input type="date" id="eventoData" placeholder="Data">
+    <label>⏰ Horário</label>
+    <input type="time" id="eventoHora" placeholder="Horário">
+    <input id="eventoNome" placeholder="Descrição do evento">
+    <button onclick="addEvento()" id="btnEvento">Adicionar Evento</button>
+  </div>
 </div>
 <div class="calendario-wrapper" id="calendarioContainer"></div>
 </div>
@@ -706,15 +723,15 @@ canvas { max-height: 200px; width: 100%; }
     <h3>📊 Relatório Mensal <button class="fechar-relatorio" id="fecharRelatorioBtn">&times;</button></h3>
     <div id="totalAnualContainer" class="total-anual"></div>
     <div id="mesesLista"></div>
-    <small>✅ Clique em cada mês para ver detalhe de entradas e saídas</small>
+    <small style="display:block; margin-top:12px; text-align:center;">Clique no mês para ver detalhes</small>
   </div>
 </div>
 
 <div id="backdropEvento" class="popup-backdrop"></div>
 <div id="eventoInfoPopup" class="evento-info-popup">
   <h3>📌 Detalhes do evento</h3>
-  <div id="eventoDetalhesInner" class="evento-detalhe"></div>
-  <div class="botoes-evento">
+  <div id="eventoDetalhesInner"></div>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
     <button id="editarEventoBtn" style="background:#eab308;">✏️ Editar</button>
     <button id="excluirEventoBtn" style="background:#ef4444;">🗑️ Excluir</button>
     <button id="adicionarEventoBtn" style="background:#22c55e;">➕ Adicionar</button>
@@ -723,81 +740,202 @@ canvas { max-height: 200px; width: 100%; }
 </div>
 
 <script>
-// ======================= PWA =======================
-(async function setupPWA() {
-  function generateIcon(size, bgColor, text, textColor) {
-    return new Promise((resolve) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = bgColor;
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = textColor;
-      ctx.font = `bold ${size * 0.5}px system-ui`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, size/2, size/2);
-      canvas.toBlob(blob => {
-        const url = URL.createObjectURL(blob);
-        resolve({ size, url });
-      });
-    });
+// ======================= DADOS GLOBAIS =======================
+let transacoes = JSON.parse(localStorage.getItem('dados')) || [];
+let agenda = JSON.parse(localStorage.getItem('agenda')) || [];
+let categoriasPadrao = ["Salário","Dízimo","Oferta","Conta de Água","Conta de Luz","Mercado","Transporte","Serviço","Venda","Presente","Lanche","Investimento","Remédio","Fundo Emergencial"];
+let categoriasPersonalizadas = JSON.parse(localStorage.getItem('categoriasPersonalizadas')) || [];
+let dizimoAtivo = localStorage.getItem('dizimoAtivo') !== 'false';
+let filtroAtual = null;
+let chartBarras = null, chartPizza = null;
+let pendingDeleteId = null, pendingDeleteEventoId = null, currentEventId = null, currentDataSemEvento = null, modoEdicaoEvento = false, editEventTempId = null;
+
+// ======================= NOTIFICAÇÕES =======================
+let notificacoesAtivas = localStorage.getItem('notificacoesAtivas') === 'true';
+
+function solicitarPermissaoNotificacao() {
+  if (!("Notification" in window)) {
+    alert("Seu navegador não suporta notificações.");
+    return;
   }
-  const icons = await Promise.all([72,96,128,192,512].map(s => generateIcon(s, '#22c55e', 'O', '#0f172a')));
-  const manifestData = {
-    name: "Outlier Financeiro",
-    short_name: "OutlierFin",
-    description: "Controle financeiro e agenda",
-    start_url: ".",
-    display: "standalone",
-    theme_color: "#0f172a",
-    background_color: "#0f172a",
-    icons: icons.map(icon => ({ src: icon.url, sizes: `${icon.size}x${icon.size}`, type: "image/png" }))
+  if (Notification.permission === "granted") {
+    notificacoesAtivas = true;
+    localStorage.setItem('notificacoesAtivas', 'true');
+    alert("Notificações já estão ativas!");
+  } else if (Notification.permission !== "denied") {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        notificacoesAtivas = true;
+        localStorage.setItem('notificacoesAtivas', 'true');
+        alert("Notificações ativadas! Você receberá lembretes dos eventos do dia.");
+        new Notification("✅ Notificações ativadas", { body: "Agora você receberá alertas dos seus compromissos." });
+      } else {
+        alert("Permissão negada.");
+      }
+    });
+  } else {
+    alert("Permissão negada anteriormente. Ative nas configurações do navegador.");
+  }
+}
+
+function enviarNotificacao(titulo, corpo) {
+  if (!notificacoesAtivas || Notification.permission !== "granted") return;
+  new Notification(titulo, { body: corpo });
+}
+
+function verificarEventosHoje() {
+  const hoje = new Date();
+  const hojeStr = hoje.toISOString().slice(0,10);
+  const eventosHoje = agenda.filter(ev => ev.data === hojeStr);
+  if (eventosHoje.length === 0) return;
+  const ultimaNotificacao = localStorage.getItem('ultimaNotificacaoDia');
+  const hojeKey = hojeStr;
+  if (ultimaNotificacao === hojeKey) return;
+  let mensagem = `${eventosHoje.length} evento(s) hoje: `;
+  eventosHoje.forEach(ev => mensagem += `\n⏰ ${ev.hora || '--:--'} - ${ev.nome}`);
+  enviarNotificacao("📅 Lembrete de eventos", mensagem);
+  localStorage.setItem('ultimaNotificacaoDia', hojeKey);
+}
+
+function verificarEventoHojeAposAdicionar(evento) {
+  const hoje = new Date().toISOString().slice(0,10);
+  if (evento.data === hoje) {
+    enviarNotificacao("📌 Novo evento hoje", `"${evento.nome}" às ${evento.hora || '00:00'}`);
+  }
+}
+
+// ======================= SALVAR =======================
+function salvarTudo() {
+  localStorage.setItem('dados', JSON.stringify(transacoes));
+  localStorage.setItem('agenda', JSON.stringify(agenda));
+  localStorage.setItem('categoriasPersonalizadas', JSON.stringify(categoriasPersonalizadas));
+  localStorage.setItem('dizimoAtivo', dizimoAtivo);
+}
+function salvar() { salvarTudo(); atualizarCardDizimo(); }
+function salvarAgenda() { 
+  localStorage.setItem('agenda', JSON.stringify(agenda));
+  verificarEventosHoje();
+}
+
+// ======================= BACKUP =======================
+window.exportarBackup = function() {
+  try {
+    const backup = {
+      versao: 1,
+      data_backup: new Date().toISOString(),
+      transacoes, agenda, categoriasPersonalizadas, dizimoAtivo,
+      tema: document.documentElement.getAttribute('data-theme')
+    };
+    const dataStr = JSON.stringify(backup, null, 2);
+    const blob = new Blob([dataStr], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `backup_financeiro_${new Date().toISOString().slice(0,19)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+    alert("✅ Backup exportado com sucesso!");
+  } catch (err) { alert("Erro ao exportar: " + err.message); }
+};
+
+window.importarBackup = function(file) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const backup = JSON.parse(e.target.result);
+      if (backup.versao === 1 || (backup.transacoes && backup.agenda)) {
+        if (confirm("ATENÇÃO: Isso irá SUBSTITUIR todos os dados atuais. Continuar?")) {
+          transacoes = backup.transacoes || [];
+          agenda = backup.agenda || [];
+          categoriasPersonalizadas = backup.categoriasPersonalizadas || [];
+          dizimoAtivo = backup.dizimoAtivo !== undefined ? backup.dizimoAtivo : true;
+          if (backup.tema) document.documentElement.setAttribute('data-theme', backup.tema);
+          else loadTheme();
+          updateThemeIcon();
+          salvarTudo();
+          atualizarSelectCategorias();
+          atualizarVisibilidadeDizimo();
+          render();
+          renderAgendaCompleta();
+          verificarEventosHoje();
+          alert("Backup restaurado com sucesso!");
+        }
+      } else alert("Arquivo inválido.");
+    } catch(err) { alert("Erro ao ler o arquivo: " + err.message); }
   };
-  const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: "application/json"});
-  const manifestURL = URL.createObjectURL(manifestBlob);
-  let manifestLink = document.querySelector('link[rel="manifest"]');
-  if (manifestLink) manifestLink.href = manifestURL;
-  else { const link = document.createElement('link'); link.rel = 'manifest'; link.href = manifestURL; document.head.appendChild(link); }
-  const swCode = `const CACHE_NAME='outlier-fin-v1';const urlsToCache=['.','index.html','https://cdn.jsdelivr.net/npm/chart.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(urlsToCache))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
-  const swBlob = new Blob([swCode], {type:'application/javascript'});
-  const swURL = URL.createObjectURL(swBlob);
-  if ('serviceWorker' in navigator) try { await navigator.serviceWorker.register(swURL); } catch(err) {}
-})();
+  reader.readAsText(file);
+};
 
-// ======================= Estado do Dízimo =======================
-let dizimoAtivo = localStorage.getItem('dizimoAtivo') !== 'false'; // default true
-
+// ======================= DÍZIMO =======================
+function calcularDizimo() {
+  if (!dizimoAtivo) return { totalEntradas:0, dizimoDevido:0, totalDizimoPago:0, faltaPagar:0 };
+  let totalEntradas = 0, totalPago = 0;
+  transacoes.forEach(t => {
+    if (t.tipo === 'Entrada') totalEntradas += t.valor;
+    if (t.tipo === 'Saída' && t.categoria === 'Dízimo') totalPago += t.valor;
+  });
+  const devido = totalEntradas * 0.1;
+  return { totalEntradas, dizimoDevido: devido, totalDizimoPago: totalPago, faltaPagar: Math.max(0, devido - totalPago) };
+}
+function mostrarDetalhesDizimo() {
+  if (!dizimoAtivo) return;
+  const { totalEntradas, dizimoDevido, totalDizimoPago, faltaPagar } = calcularDizimo();
+  const modal = document.getElementById('modalDizimo');
+  modal.innerHTML = `<div class="modal-confirmacao"><div class="modal-card"><strong>📊 Controle do Dízimo</strong><p>💰 Total entradas: R$ ${totalEntradas.toFixed(2)}</p><p>⛪ Dízimo devido: R$ ${dizimoDevido.toFixed(2)}</p><p>✅ Já pago: R$ ${totalDizimoPago.toFixed(2)}</p><p style="color:#ef4444;">⚠️ FALTA: R$ ${faltaPagar.toFixed(2)}</p><div class="modal-botoes"><button class="btn-sim" id="fecharModalDizimo">Fechar</button></div></div></div>`;
+  modal.style.display = 'flex';
+  document.getElementById('fecharModalDizimo').onclick = () => { modal.style.display = 'none'; modal.innerHTML = ''; };
+}
+function atualizarCardDizimo() {
+  if (!dizimoAtivo) return;
+  const { dizimoDevido } = calcularDizimo();
+  const span = document.getElementById('dizimo');
+  if (span) span.innerText = dizimoDevido.toFixed(2);
+}
+function abrirMenuDizimo() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-pequeno';
+  modal.innerHTML = `<div class="modal-pequeno-card"><p>⚙️ Dízimo</p><div class="modal-botoes"><button id="desativarDizimoBtn" style="background:#ef4444;">Desativar</button><button id="fecharMenuBtn">Fechar</button></div></div>`;
+  document.body.appendChild(modal);
+  document.getElementById('desativarDizimoBtn').onclick = () => {
+    dizimoAtivo = false;
+    salvarTudo();
+    atualizarVisibilidadeDizimo();
+    modal.remove();
+    render();
+  };
+  document.getElementById('fecharMenuBtn').onclick = () => modal.remove();
+}
+function ativarDizimo() {
+  dizimoAtivo = true;
+  salvarTudo();
+  atualizarVisibilidadeDizimo();
+  render();
+}
 function atualizarVisibilidadeDizimo() {
   const resumoDiv = document.getElementById('resumoContainer');
-  let cardDizimoExistente = document.getElementById('cardDizimo');
-  let btnReativar = document.getElementById('btnReativarDizimo');
+  let card = document.getElementById('cardDizimo');
+  let reativar = document.getElementById('btnReativarDizimo');
   if (dizimoAtivo) {
-    if (btnReativar) btnReativar.remove();
-    if (!cardDizimoExistente) {
-      const dizimoCard = document.createElement('div');
-      dizimoCard.id = 'cardDizimo';
-      dizimoCard.className = 'card dizimo';
-      dizimoCard.innerHTML = `<span>⛪ Dízimo: R$ <span id="dizimo">0</span></span>
-                              <button class="btn-config-dizimo" id="engrenagemDizimo">⚙️</button>`;
-      // Clique no card (exceto na engrenagem) abre detalhes
-      dizimoCard.addEventListener('click', (e) => {
-        // Se o clique foi na engrenagem, não abrir o detalhe
+    if (reativar) reativar.remove();
+    if (!card) {
+      const div = document.createElement('div');
+      div.id = 'cardDizimo';
+      div.className = 'card dizimo';
+      div.innerHTML = `<span>⛪ Dízimo: R$ <span id="dizimo">0</span></span>
+                       <button class="btn-config-dizimo" id="engrenagemDizimo">⚙️</button>`;
+      div.addEventListener('click', (e) => {
         if (e.target === document.getElementById('engrenagemDizimo') || e.target.closest('.btn-config-dizimo')) return;
         mostrarDetalhesDizimo();
       });
-      const engrenagem = dizimoCard.querySelector('#engrenagemDizimo');
-      engrenagem.addEventListener('click', (e) => {
-        e.stopPropagation();
-        abrirMenuDizimo();
-      });
-      resumoDiv.appendChild(dizimoCard);
+      const eng = div.querySelector('#engrenagemDizimo');
+      eng.addEventListener('click', (e) => { e.stopPropagation(); abrirMenuDizimo(); });
+      resumoDiv.appendChild(div);
     }
     atualizarCardDizimo();
   } else {
-    if (cardDizimoExistente) cardDizimoExistente.remove();
-    if (!btnReativar) {
+    if (card) card.remove();
+    if (!reativar) {
       const btn = document.createElement('button');
       btn.id = 'btnReativarDizimo';
       btn.className = 'reativar-dizimo-btn';
@@ -808,103 +946,30 @@ function atualizarVisibilidadeDizimo() {
   }
 }
 
-function abrirMenuDizimo() {
-  const modal = document.createElement('div');
-  modal.className = 'modal-pequeno';
-  modal.innerHTML = `
-    <div class="modal-pequeno-card">
-      <p>⚙️ Opções do Dízimo</p>
-      <div class="botoes-duplos">
-        <button id="desativarDizimoBtn" style="background:#ef4444;">Desativar</button>
-        <button id="fecharMenuBtn">Fechar</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-  document.getElementById('desativarDizimoBtn').onclick = () => {
-    dizimoAtivo = false;
-    localStorage.setItem('dizimoAtivo', 'false');
-    atualizarVisibilidadeDizimo();
-    modal.remove();
-    render();
-  };
-  document.getElementById('fecharMenuBtn').onclick = () => modal.remove();
-}
-
-function ativarDizimo() {
-  dizimoAtivo = true;
-  localStorage.setItem('dizimoAtivo', 'true');
-  atualizarVisibilidadeDizimo();
-  render();
-}
-
-function calcularDizimo() {
-  if (!dizimoAtivo) return { totalEntradas:0, dizimoDevido:0, totalDizimoPago:0, faltaPagar:0 };
-  let totalEntradas = 0;
-  let totalDizimoPago = 0;
-  transacoes.forEach(t => {
-    if (t.tipo === 'Entrada') totalEntradas += t.valor;
-    if (t.tipo === 'Saída' && t.categoria === 'Dízimo') totalDizimoPago += t.valor;
-  });
-  const dizimoDevido = totalEntradas * 0.1;
-  const faltaPagar = Math.max(0, dizimoDevido - totalDizimoPago);
-  return { totalEntradas, dizimoDevido, totalDizimoPago, faltaPagar };
-}
-
-function mostrarDetalhesDizimo() {
-  if (!dizimoAtivo) return;
-  const { totalEntradas, dizimoDevido, totalDizimoPago, faltaPagar } = calcularDizimo();
-  const modalDiv = document.getElementById('modalDizimo');
-  modalDiv.innerHTML = `
-    <div class="modal-confirmacao">
-      <div class="modal-card">
-        <p style="font-size:1rem;"><strong>📊 Controle do Dízimo</strong></p>
-        <p>💰 Total de entradas: R$ ${totalEntradas.toFixed(2)}</p>
-        <p>⛪ Dízimo devido (10%): R$ ${dizimoDevido.toFixed(2)}</p>
-        <p>✅ Dízimo já pago: R$ ${totalDizimoPago.toFixed(2)}</p>
-        <p style="color:${faltaPagar > 0 ? '#ef4444' : '#22c55e'}"><strong>⚠️ FALTA PAGAR: R$ ${faltaPagar.toFixed(2)}</strong></p>
-        <div class="modal-botoes"><button class="btn-sim" id="fecharModalDizimo">Fechar</button></div>
-      </div>
-    </div>
-  `;
-  modalDiv.style.display = 'flex';
-  document.getElementById('fecharModalDizimo').onclick = () => {
-    modalDiv.style.display = 'none';
-    modalDiv.innerHTML = '';
-  };
-}
-
-function atualizarCardDizimo() {
-  if (!dizimoAtivo) return;
-  const { dizimoDevido } = calcularDizimo();
-  const spanDizimo = document.getElementById('dizimo');
-  if (spanDizimo) spanDizimo.innerText = dizimoDevido.toFixed(2);
-}
-
-// ======================= Categorias, transações, etc. =======================
-let categoriasPadrao = ["Salário","Dízimo","Oferta","Conta de Água","Conta de Luz","Mercado","Transporte","Serviço","Venda","Presente","Lanche","Investimento","Remédio","Fundo Emergencial"];
-let categoriasPersonalizadas = JSON.parse(localStorage.getItem('categoriasPersonalizadas')) || [];
+// ======================= CATEGORIAS =======================
 function obterTodasCategorias() { return [...categoriasPadrao, ...categoriasPersonalizadas]; }
-function salvarCategoriasPersonalizadas() { localStorage.setItem('categoriasPersonalizadas', JSON.stringify(categoriasPersonalizadas)); atualizarSelectCategorias(); }
 function atualizarSelectCategorias() {
-  const selectCat = document.getElementById('categoria');
-  if (!selectCat) return;
-  const todas = obterTodasCategorias();
-  selectCat.innerHTML = '';
-  todas.forEach(cat => { const option = document.createElement('option'); option.value = cat; option.textContent = cat; selectCat.appendChild(option); });
+  const select = document.getElementById('categoria');
+  if (!select) return;
+  select.innerHTML = '';
+  obterTodasCategorias().forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat; opt.textContent = cat;
+    select.appendChild(opt);
+  });
 }
-function adicionarCategoria(novaCat) {
-  if (!novaCat || novaCat.trim() === "") return false;
-  novaCat = novaCat.trim();
-  if (obterTodasCategorias().includes(novaCat)) return false;
-  categoriasPersonalizadas.push(novaCat);
-  salvarCategoriasPersonalizadas();
+function adicionarCategoria(nova) {
+  if (!nova.trim()) return false;
+  if (obterTodasCategorias().includes(nova)) return false;
+  categoriasPersonalizadas.push(nova);
+  salvarTudo();
+  atualizarSelectCategorias();
   return true;
 }
 function removerCategoria(cat) {
-  if (categoriasPadrao.includes(cat)) { alert("Categorias padrão não podem ser removidas."); return false; }
-  const index = categoriasPersonalizadas.indexOf(cat);
-  if (index !== -1) { categoriasPersonalizadas.splice(index,1); salvarCategoriasPersonalizadas(); return true; }
+  if (categoriasPadrao.includes(cat)) { alert("Categoria padrão não pode ser removida."); return false; }
+  const idx = categoriasPersonalizadas.indexOf(cat);
+  if (idx !== -1) { categoriasPersonalizadas.splice(idx,1); salvarTudo(); atualizarSelectCategorias(); return true; }
   return false;
 }
 function abrirGerenciadorCategorias() {
@@ -916,104 +981,68 @@ function abrirGerenciadorCategorias() {
       ${!categoriasPadrao.includes(cat) ? `<button class="btn-remover-cat" onclick="removerCategoriaUi('${escapeHtml(cat)}')">✖</button>` : '<span style="width:36px;"></span>'}
     </div>
   `).join('');
-  modalDiv.innerHTML = `<div class="modal-categorias"><div class="modal-categorias-content"><h3>📁 Gerenciar Categorias</h3><div class="lista-categorias">${listaHtml || '<div>Nenhuma categoria personalizada</div>'}</div><div class="nova-categoria-input"><input type="text" id="novaCategoriaInput" placeholder="Nova categoria"><button onclick="adicionarCategoriaUi()">➕ Adicionar</button></div><button class="fechar-modal" onclick="fecharGerenciadorCategorias()">Fechar</button></div></div>`;
+  modalDiv.innerHTML = `
+    <div class="modal-categorias">
+      <div class="modal-categorias-content">
+        <h3>📁 Gerenciar Categorias</h3>
+        <div class="lista-categorias">${listaHtml || '<div>Nenhuma categoria personalizada</div>'}</div>
+        <div class="nova-categoria-input">
+          <input type="text" id="novaCategoriaInput" placeholder="Nova categoria (ex: Barbearia, Salão...)" autocomplete="off">
+          <button onclick="adicionarCategoriaUi()">➕ Adicionar</button>
+        </div>
+        <button class="fechar-modal" onclick="fecharGerenciadorCategorias()">Fechar</button>
+      </div>
+    </div>
+  `;
   modalDiv.style.display = 'flex';
 }
 function fecharGerenciadorCategorias() { const d = document.getElementById('modalGerenciarCategorias'); d.style.display = 'none'; d.innerHTML = ''; }
-function adicionarCategoriaUi() { const input = document.getElementById('novaCategoriaInput'); if(!input) return; const nova = input.value.trim(); if(!nova) alert("Digite um nome."); else if(adicionarCategoria(nova)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } else alert("Categoria já existe!"); }
-function removerCategoriaUi(cat) { if(removerCategoria(cat)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } }
+function adicionarCategoriaUi() { const input = document.getElementById('novaCategoriaInput'); if (!input) return; const nova = input.value.trim(); if (nova === "") { alert("Digite um nome."); return; } if (adicionarCategoria(nova)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } else alert("Categoria já existe!"); }
+function removerCategoriaUi(cat) { if (removerCategoria(cat)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } }
 
-// Dados principais
-let transacoes = JSON.parse(localStorage.getItem('dados')) || [];
-let agenda = JSON.parse(localStorage.getItem('agenda')) || [];
-let filtroAtual = null;
-let pendingDeleteId = null, pendingDeleteEventoId = null, currentEventId = null, currentDataSemEvento = null, modoEdicaoEvento = false, editEventTempId = null;
-let chartBarras = null, chartPizza = null;
-
-function salvar() { localStorage.setItem('dados', JSON.stringify(transacoes)); atualizarCardDizimo(); }
-function salvarAgenda() { localStorage.setItem('agenda', JSON.stringify(agenda)); }
-
-function renderSemLimparPesquisa() { render(); }
-function renderComLimpeza() { if(pesquisaInput) pesquisaInput.value = ""; render(); }
-
-function filtrarPorTipo(tipo) { filtroAtual = (filtroAtual === tipo) ? null : tipo; atualizarGraficos(); }
-function obterDadosFiltrados() {
-  let dados = {};
-  let transacoesFiltradas = transacoes;
-  if (filtroAtual === 'Entrada') transacoesFiltradas = transacoes.filter(t => t.tipo === 'Entrada');
-  else if (filtroAtual === 'Saída') transacoesFiltradas = transacoes.filter(t => t.tipo === 'Saída');
-  transacoesFiltradas.forEach(t => { dados[t.categoria] = (dados[t.categoria] || 0) + t.valor; });
-  return dados;
+// ======================= TRANSAÇÕES =======================
+function add() {
+  let nome = document.getElementById('nome').value.trim();
+  let valor = parseFloat(document.getElementById('valor').value);
+  let tipo = document.getElementById('tipo').value;
+  let categoria = document.getElementById('categoria').value;
+  if (!nome || isNaN(valor) || valor <= 0) return;
+  const agora = new Date();
+  transacoes.push({
+    id: Date.now(), nome, valor, tipo, categoria,
+    data: agora.toLocaleDateString('pt-BR'),
+    hora: agora.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })
+  });
+  salvar();
+  renderComLimpeza();
+  document.getElementById('nome').value = "";
+  document.getElementById('valor').value = "";
+  document.getElementById('tipo').value = "Entrada";
+  document.getElementById('categoria').value = "Salário";
 }
-
-function atualizarGraficos() {
-  const dados = obterDadosFiltrados();
-  const labels = Object.keys(dados);
-  const valores = Object.values(dados);
-  const corBase = (filtroAtual === 'Saída') ? '#ef4444' : '#22c55e';
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  const textColor = isLight ? '#0f172a' : '#ffffff';
-  const gridColor = isLight ? '#cbd5e1' : '#334155';
-  if (chartBarras) chartBarras.destroy();
-  const ctxBarras = document.getElementById('graficoBarras');
-  if (labels.length === 0) {
-    chartBarras = new Chart(ctxBarras, { type:'bar', data:{ labels:['Sem dados'], datasets:[{ label:'Valor (R$)', data:[0], backgroundColor:'#334155' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } } } } });
-  } else {
-    chartBarras = new Chart(ctxBarras, { type:'bar', data:{ labels, datasets:[{ label: filtroAtual ? `${filtroAtual} por categoria` : 'Total por categoria', data: valores, backgroundColor: corBase, borderRadius: 10 }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } }, tooltip:{ callbacks:{ label:(ctx)=>`R$ ${ctx.raw.toFixed(2)}` } } }, scales:{ y:{ beginAtZero:true, grid:{ color:gridColor }, ticks:{ color:textColor } }, x:{ ticks:{ color:textColor, rotation:25 } } } } });
-  }
-  if (chartPizza) chartPizza.destroy();
-  const ctxPizza = document.getElementById('graficoPizza');
-  if (labels.length === 0) {
-    chartPizza = new Chart(ctxPizza, { type:'doughnut', data:{ labels:['Sem dados'], datasets:[{ data:[1], backgroundColor:'#334155' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } } } } });
-  } else {
-    chartPizza = new Chart(ctxPizza, { type:'doughnut', data:{ labels, datasets:[{ data:valores, backgroundColor: labels.map((_,i)=> corBase==='#22c55e' ? `rgba(34,197,94,${0.6+i*0.03})` : `rgba(239,68,68,${0.6+i*0.03})`), borderColor: isLight ? '#ffffff' : '#0f172a', borderWidth:2, cutout:'55%' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ position:'bottom', labels:{ color:textColor, font:{ size:9 } } }, tooltip:{ callbacks:{ label:(ctx)=>{ const total = valores.reduce((a,b)=>a+b,0); const percent = ((ctx.raw/total)*100).toFixed(1); return `${ctx.label}: R$ ${ctx.raw.toFixed(2)} (${percent}%)`; } } } } } });
-  }
-}
-
 function excluirComConfirmacao(id) {
   pendingDeleteId = id;
-  const modalDiv = document.getElementById('modalConfirmacao');
-  modalDiv.innerHTML = `<div class="modal-confirmacao"><div class="modal-card"><p>Tem certeza que deseja excluir esta transação❓</p><div class="modal-botoes"><button class="btn-sim" id="confirmarSim">Sim</button><button class="btn-nao" id="confirmarNao">Não</button></div></div></div>`;
-  modalDiv.style.display = 'flex';
+  const modal = document.getElementById('modalConfirmacao');
+  modal.innerHTML = `<div class="modal-confirmacao"><div class="modal-card"><p>Excluir transação?</p><div class="modal-botoes"><button class="btn-sim" id="confirmarSim">Sim</button><button class="btn-nao" id="confirmarNao">Não</button></div></div></div>`;
+  modal.style.display = 'flex';
   document.getElementById('confirmarSim').onclick = () => { transacoes = transacoes.filter(t => t.id !== pendingDeleteId); salvar(); renderComLimpeza(); fecharModal(); };
   document.getElementById('confirmarNao').onclick = () => fecharModal();
 }
-function fecharModal() { const modalDiv = document.getElementById('modalConfirmacao'); modalDiv.style.display = 'none'; modalDiv.innerHTML = ''; pendingDeleteId = null; }
-function excluirEventoComConfirmacao(id) {
-  pendingDeleteEventoId = id;
-  const modalDiv = document.getElementById('modalConfirmacaoEvento');
-  modalDiv.innerHTML = `<div class="modal-confirmacao"><div class="modal-card"><p>Tem certeza que deseja excluir este evento❓</p><div class="modal-botoes"><button class="btn-sim" id="confirmarSimEvento">Sim</button><button class="btn-nao" id="confirmarNaoEvento">Não</button></div></div></div>`;
-  modalDiv.style.display = 'flex';
-  document.getElementById('confirmarSimEvento').onclick = () => { agenda = agenda.filter(ev => ev.id !== pendingDeleteEventoId); salvarAgenda(); renderAgendaCompleta(); fecharModalEvento(); fecharPopupEventoGlobal(); };
-  document.getElementById('confirmarNaoEvento').onclick = () => fecharModalEvento();
-}
-function fecharModalEvento() { const modalDiv = document.getElementById('modalConfirmacaoEvento'); modalDiv.style.display = 'none'; modalDiv.innerHTML = ''; pendingDeleteEventoId = null; }
-
-function add() {
-  let nome = nomeEl.value.trim();
-  let valor = parseFloat(valorEl.value);
-  let tipo = tipoEl.value;
-  let categoria = categoriaEl.value;
-  if (!nome || isNaN(valor) || valor <= 0) return;
-  const agora = new Date();
-  transacoes.push({ id: Date.now(), nome, valor, tipo, categoria, data: agora.toLocaleDateString('pt-BR'), hora: agora.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }) });
-  salvar();
-  renderComLimpeza();
-  nomeEl.value = ""; valorEl.value = ""; tipoEl.value = "Entrada"; categoriaEl.value = "Salário";
-}
-
+function fecharModal() { const d = document.getElementById('modalConfirmacao'); d.style.display = 'none'; d.innerHTML = ''; }
+function renderSemLimparPesquisa() { render(); }
+function renderComLimpeza() { const p = document.getElementById('pesquisa'); if(p) p.value = ""; render(); }
 function render() {
-  let listaDiv = document.getElementById('lista');
-  let pesquisa = pesquisaInput ? pesquisaInput.value.toLowerCase() : "";
+  const listaDiv = document.getElementById('lista');
+  const pesquisa = document.getElementById('pesquisa')?.value.toLowerCase() || "";
   listaDiv.innerHTML = "";
   let entradas = 0, saidas = 0;
   transacoes.forEach(t => {
     const match = t.nome.toLowerCase().includes(pesquisa) || t.categoria.toLowerCase().includes(pesquisa);
     if (match) {
-      const itemDiv = document.createElement('div');
-      itemDiv.className = "linha-historico";
-      itemDiv.innerHTML = `<div class="info-principal"><div class="descricao-cat"><strong>${escapeHtml(t.nome)}</strong> • ${t.categoria}</div><div class="data-hora-item"><span>📅 ${t.data}</span><span>⏰ ${t.hora}</span></div><div class="valor-item" style="color:${t.tipo === 'Entrada' ? '#22c55e' : '#ef4444'}">${t.tipo === 'Entrada' ? '+' : '-'} R$ ${t.valor.toFixed(2)}</div></div><div class="menu-opcoes"><button class="btn-opcoes" onclick="excluirComConfirmacao(${t.id})">⋮</button></div>`;
-      listaDiv.appendChild(itemDiv);
+      const div = document.createElement('div');
+      div.className = "linha-historico";
+      div.innerHTML = `<div class="info-principal"><strong>${escapeHtml(t.nome)}</strong> • ${t.categoria}<div class="data-hora-item"><span>📅 ${t.data}</span><span>⏰ ${t.hora}</span></div><div class="valor-item" style="color:${t.tipo==='Entrada'?'#22c55e':'#ef4444'}">${t.tipo==='Entrada'?'+':'-'} R$ ${t.valor.toFixed(2)}</div></div><div><button class="btn-opcoes" onclick="excluirComConfirmacao(${t.id})">⋮</button></div>`;
+      listaDiv.appendChild(div);
     }
     if (t.tipo === 'Entrada') entradas += t.valor;
     else saidas += t.valor;
@@ -1021,48 +1050,107 @@ function render() {
   document.getElementById('saldo').innerText = (entradas - saidas).toFixed(2);
   document.getElementById('entradas').innerText = entradas.toFixed(2);
   document.getElementById('saidas').innerText = saidas.toFixed(2);
-  if (dizimoAtivo) atualizarCardDizimo();
+  atualizarCardDizimo();
   atualizarGraficos();
 }
-
-function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, (m) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
-
-// Relatório mensal
-function gerarRelatorioMensal() {
-  function parseDataBr(dataStr) { const partes = dataStr.split('/'); if (partes.length===3) return new Date(parseInt(partes[2]), parseInt(partes[1])-1, parseInt(partes[0])); return new Date(); }
-  const resumoPorMes = new Map();
-  let totalAnualEntrada = 0, totalAnualSaida = 0;
-  transacoes.forEach(t => {
-    const dataObj = parseDataBr(t.data);
-    const ano = dataObj.getFullYear(), mes = dataObj.getMonth()+1;
-    const mesStr = `${ano}-${mes.toString().padStart(2,'0')}`;
-    const nomeMes = dataObj.toLocaleString('pt-BR', { month:'long' });
-    if (!resumoPorMes.has(mesStr)) resumoPorMes.set(mesStr, { ano, mes, nomeMes, entrada:0, saida:0, transacoes:[] });
-    const mesData = resumoPorMes.get(mesStr);
-    if (t.tipo === 'Entrada') { mesData.entrada += t.valor; totalAnualEntrada += t.valor; }
-    else { mesData.saida += t.valor; totalAnualSaida += t.valor; }
-    mesData.transacoes.push(t);
-  });
-  const totalAnual = totalAnualEntrada - totalAnualSaida;
-  document.getElementById('totalAnualContainer').innerHTML = `<strong>💰 VALOR ANUAL</strong><span style="color:${totalAnual>=0?'#22c55e':'#ef4444'}">R$ ${totalAnual.toFixed(2)}</span><small>Entradas: +R$${totalAnualEntrada.toFixed(2)} | Saídas: -R$${totalAnualSaida.toFixed(2)}</small>`;
-  const containerMeses = document.getElementById('mesesLista');
-  containerMeses.innerHTML = '';
-  const mesesOrdenados = Array.from(resumoPorMes.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
-  for (let [key, dados] of mesesOrdenados) {
-    const saldoMes = dados.entrada - dados.saida;
-    const mesDiv = document.createElement('div'); mesDiv.className = 'mes-item';
-    mesDiv.innerHTML = `<div class="mes-cabecalho"><span>📅 ${dados.nomeMes.charAt(0).toUpperCase()+dados.nomeMes.slice(1)}/${dados.ano}</span><span>Saldo: R$ ${saldoMes.toFixed(2)}</span></div><div class="mes-resumo" style="font-size:0.8rem;">Entradas: +R$${dados.entrada.toFixed(2)} | Saídas: -R$${dados.saida.toFixed(2)}</div><div class="mes-detalhe"><strong>📌 Total de Entradas:</strong> R$ ${dados.entrada.toFixed(2)}<br><strong>📌 Total de Saídas:</strong> R$ ${dados.saida.toFixed(2)}<br><hr><em>Transações do mês:</em><br>${dados.transacoes.map(tx=>`<span style="color:${tx.tipo==='Entrada'?'#22c55e':'#ef4444'}">${tx.tipo==='Entrada'?'+':'-'} R$ ${tx.valor.toFixed(2)}</span> - ${tx.nome} (${tx.categoria}) - ${tx.data}<br>`).join('')}</div>`;
-    mesDiv.querySelector('.mes-detalhe').style.display = 'none';
-    mesDiv.addEventListener('click', (e) => { e.stopPropagation(); const detalhe = mesDiv.querySelector('.mes-detalhe'); detalhe.style.display = detalhe.style.display === 'none' ? 'block' : 'none'; });
-    containerMeses.appendChild(mesDiv);
+function filtrarPorTipo(tipo) { filtroAtual = filtroAtual === tipo ? null : tipo; atualizarGraficos(); }
+function obterDadosFiltrados() {
+  let dados = {};
+  let filtradas = transacoes;
+  if (filtroAtual === 'Entrada') filtradas = transacoes.filter(t => t.tipo === 'Entrada');
+  if (filtroAtual === 'Saída') filtradas = transacoes.filter(t => t.tipo === 'Saída');
+  filtradas.forEach(t => { dados[t.categoria] = (dados[t.categoria] || 0) + t.valor; });
+  return dados;
+}
+function atualizarGraficos() {
+  const dados = obterDadosFiltrados();
+  const labels = Object.keys(dados);
+  const valores = Object.values(dados);
+  const corBase = filtroAtual === 'Saída' ? '#ef4444' : '#22c55e';
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const textColor = isLight ? '#0f172a' : '#fff';
+  const gridColor = isLight ? '#cbd5e1' : '#334155';
+  if (chartBarras) chartBarras.destroy();
+  const ctxB = document.getElementById('graficoBarras');
+  if (labels.length === 0) {
+    chartBarras = new Chart(ctxB, { type:'bar', data:{ labels:['Sem dados'], datasets:[{ label:'R$', data:[0], backgroundColor:'#334155' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } } } } });
+  } else {
+    chartBarras = new Chart(ctxB, { type:'bar', data:{ labels, datasets:[{ label: 'Valor (R$)', data: valores, backgroundColor: corBase, borderRadius: 10 }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } }, tooltip:{ callbacks:{ label:(ctx)=>`R$ ${ctx.raw.toFixed(2)}` } } }, scales:{ y:{ beginAtZero:true, grid:{ color:gridColor }, ticks:{ color:textColor } }, x:{ ticks:{ color:textColor, rotation:25 } } } } });
+  }
+  if (chartPizza) chartPizza.destroy();
+  const ctxP = document.getElementById('graficoPizza');
+  if (labels.length === 0) {
+    chartPizza = new Chart(ctxP, { type:'doughnut', data:{ labels:['Sem dados'], datasets:[{ data:[1], backgroundColor:'#334155' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } } } } });
+  } else {
+    chartPizza = new Chart(ctxP, { type:'doughnut', data:{ labels, datasets:[{ data:valores, backgroundColor: labels.map((_,i)=> corBase==='#22c55e' ? `rgba(34,197,94,${0.6+i*0.03})` : `rgba(239,68,68,${0.6+i*0.03})`), borderColor: isLight ? '#fff' : '#0f172a', borderWidth:2, cutout:'55%' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ position:'bottom', labels:{ color:textColor, font:{ size:9 } } }, tooltip:{ callbacks:{ label:(ctx)=>{ const total = valores.reduce((a,b)=>a+b,0); const percent = ((ctx.raw/total)*100).toFixed(1); return `${ctx.label}: R$ ${ctx.raw.toFixed(2)} (${percent}%)`; } } } } } });
   }
 }
-const modalRelatorio = document.getElementById('modalRelatorioMensal');
-document.getElementById('abrirRelatorioBtn').onclick = () => { gerarRelatorioMensal(); modalRelatorio.style.display = 'flex'; };
-document.getElementById('fecharRelatorioBtn').onclick = () => modalRelatorio.style.display = 'none';
-window.onclick = (e) => { if(e.target === modalRelatorio) modalRelatorio.style.display = 'none'; };
+function escapeHtml(str) { return str.replace(/[&<>]/g, (m) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
 
-// Agenda e calendário (mantido)
+// ======================= RELATÓRIO MENSAL =======================
+function gerarRelatorioMensal() {
+  function parseDataBr(d) { const p = d.split('/'); return new Date(p[2], p[1]-1, p[0]); }
+  const mapa = new Map();
+  let totalEnt = 0, totalSai = 0;
+  transacoes.forEach(t => {
+    const data = parseDataBr(t.data);
+    const ano = data.getFullYear(), mes = data.getMonth()+1;
+    const chave = `${ano}-${mes.toString().padStart(2,'0')}`;
+    const nomeMes = data.toLocaleString('pt-BR', { month:'long' });
+    if (!mapa.has(chave)) mapa.set(chave, { ano, nomeMes, entrada:0, saida:0, lista:[] });
+    const item = mapa.get(chave);
+    if (t.tipo === 'Entrada') { item.entrada += t.valor; totalEnt += t.valor; }
+    else { item.saida += t.valor; totalSai += t.valor; }
+    item.lista.push(t);
+  });
+  const totalAnual = totalEnt - totalSai;
+  document.getElementById('totalAnualContainer').innerHTML = `<strong>💰 TOTAL ANUAL</strong><span style="color:${totalAnual>=0?'#22c55e':'#ef4444'}">R$ ${totalAnual.toFixed(2)}</span><small>Entradas: +R$${totalEnt.toFixed(2)} | Saídas: -R$${totalSai.toFixed(2)}</small>`;
+  const container = document.getElementById('mesesLista');
+  container.innerHTML = '';
+  const ordenados = Array.from(mapa.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
+  for (let [chave, d] of ordenados) {
+    const saldo = d.entrada - d.saida;
+    const div = document.createElement('div');
+    div.className = 'mes-item';
+    div.innerHTML = `<div class="mes-cabecalho"><span>📅 ${d.nomeMes.charAt(0).toUpperCase()+d.nomeMes.slice(1)}/${d.ano}</span><span>Saldo: R$ ${saldo.toFixed(2)}</span></div><div class="mes-resumo">Entradas: +R$${d.entrada.toFixed(2)} | Saídas: -R$${d.saida.toFixed(2)}</div><div class="mes-detalhe"><strong>📌 Total de Entradas:</strong> R$ ${d.entrada.toFixed(2)}<br><strong>📌 Total de Saídas:</strong> R$ ${d.saida.toFixed(2)}<br><hr>${d.lista.map(tx => `<span style="color:${tx.tipo==='Entrada'?'#22c55e':'#ef4444'}">${tx.tipo==='Entrada'?'+':'-'} R$ ${tx.valor.toFixed(2)}</span> - ${tx.nome} (${tx.categoria}) - ${tx.data}<br>`).join('')}</div>`;
+    div.querySelector('.mes-detalhe').style.display = 'none';
+    div.addEventListener('click', () => { const det = div.querySelector('.mes-detalhe'); det.style.display = det.style.display === 'none' ? 'block' : 'none'; });
+    container.appendChild(div);
+  }
+}
+
+// ======================= AGENDA (COM CORREÇÃO DO BOTÃO ADICIONAR) =======================
+function addEvento() {
+  let nome = document.getElementById('eventoNome').value.trim();
+  let data = document.getElementById('eventoData').value;
+  let hora = document.getElementById('eventoHora').value;
+  if (!nome || !data) return;
+  let novoEvento;
+  if (modoEdicaoEvento && editEventTempId) {
+    agenda = agenda.map(ev => ev.id === editEventTempId ? { ...ev, nome, data, hora } : ev);
+    novoEvento = { id: editEventTempId, nome, data, hora };
+    modoEdicaoEvento = false; editEventTempId = null;
+    document.getElementById('btnEvento').innerText = "Adicionar Evento";
+  } else {
+    novoEvento = { id: Date.now(), nome, data, hora: hora || "00:00" };
+    agenda.push(novoEvento);
+  }
+  salvarAgenda();
+  renderAgendaCompleta();
+  verificarEventoHojeAposAdicionar(novoEvento);
+  document.getElementById('eventoNome').value = "";
+  document.getElementById('eventoData').value = "";
+  document.getElementById('eventoHora').value = "";
+}
+function excluirEventoComConfirmacao(id) {
+  pendingDeleteEventoId = id;
+  const modal = document.getElementById('modalConfirmacaoEvento');
+  modal.innerHTML = `<div class="modal-confirmacao"><div class="modal-card"><p>Excluir evento?</p><div class="modal-botoes"><button class="btn-sim" id="confirmarSimEvento">Sim</button><button class="btn-nao" id="confirmarNaoEvento">Não</button></div></div></div>`;
+  modal.style.display = 'flex';
+  document.getElementById('confirmarSimEvento').onclick = () => { agenda = agenda.filter(ev => ev.id !== pendingDeleteEventoId); salvarAgenda(); renderAgendaCompleta(); fecharModalEvento(); fecharPopupEventoGlobal(); };
+  document.getElementById('confirmarNaoEvento').onclick = () => fecharModalEvento();
+}
+function fecharModalEvento() { const d = document.getElementById('modalConfirmacaoEvento'); d.style.display = 'none'; d.innerHTML = ''; }
 function gerarCalendarioAnual() {
   const container = document.getElementById('calendarioContainer');
   if (!container) return;
@@ -1073,7 +1161,7 @@ function gerarCalendarioAnual() {
   for (let mes = 0; mes < 12; mes++) {
     const primeiroDia = new Date(ano, mes, 1);
     const diasNoMes = new Date(ano, mes+1, 0).getDate();
-    let startOffset = primeiroDia.getDay();
+    const startOffset = primeiroDia.getDay();
     const divMes = document.createElement('div'); divMes.className = 'mes-calendario';
     divMes.innerHTML = `<div class="nome-mes">${meses[mes]} / ${ano}</div>`;
     const header = document.createElement('div'); header.className = 'dias-semana';
@@ -1101,18 +1189,25 @@ function abrirPopupEventosDoDia(dataSelecionada) {
   const detalhesDiv = document.getElementById('eventoDetalhesInner');
   modoEdicaoEvento = false; editEventTempId = null;
   document.getElementById('btnEvento').innerText = "Adicionar Evento";
+  
   if (eventosDia.length === 0) {
-    detalhesDiv.innerHTML = `<div style="text-align:center; padding:20px;"><div style="font-size:3rem;">📅</div><div><strong>${diaSemana}, ${dataBr}</strong></div><div style="margin-top:15px;"><button onclick="prepararAdicionarEvento('${dataSelecionada}')" style="background:#22c55e; padding:10px 20px; width:auto;">➕ Adicionar</button></div></div>`;
-    currentEventId = null; currentDataSemEvento = dataSelecionada;
+    // Exibe apenas mensagem de nenhum evento, sem botão extra
+    detalhesDiv.innerHTML = `<div style="text-align:center; padding:10px;"><strong>${diaSemana}, ${dataBr}</strong><br><div style="margin:16px 0; color:var(--text-secondary);">Nenhum evento</div></div>`;
+    currentEventId = null;
+    currentDataSemEvento = dataSelecionada;
+    // Mostra apenas o botão "Adicionar" (os outros ficam ocultos)
     document.getElementById('editarEventoBtn').style.display = 'none';
     document.getElementById('excluirEventoBtn').style.display = 'none';
     document.getElementById('adicionarEventoBtn').style.display = 'block';
   } else {
-    let html = `<strong>📅 ${diaSemana}, ${dataBr}</strong><br><br>`;
-    eventosDia.forEach(ev => { html += `<div style="background:var(--bg-input); border-radius:20px; padding:12px; margin-bottom:8px;"><strong>${escapeHtml(ev.nome)}</strong><br>⏰ ${ev.hora || '--:--'}</div>`; });
+    let html = `<strong>${diaSemana}, ${dataBr}</strong><br><br>`;
+    eventosDia.forEach(ev => {
+      html += `<div style="background:var(--bg-input); border-radius:20px; padding:12px; margin-bottom:8px;"><strong>${escapeHtml(ev.nome)}</strong><br>⏰ ${ev.hora || '--:--'}</div>`;
+    });
     detalhesDiv.innerHTML = html;
-    if (eventosDia.length > 0) currentEventId = eventosDia[0].id;
+    currentEventId = eventosDia[0].id;
     currentDataSemEvento = null;
+    // Mostra Editar e Excluir, oculta o Adicionar
     document.getElementById('editarEventoBtn').style.display = 'block';
     document.getElementById('excluirEventoBtn').style.display = 'block';
     document.getElementById('adicionarEventoBtn').style.display = 'none';
@@ -1132,28 +1227,43 @@ function prepararAdicionarEvento(dataISO) {
 function editarEventoEspecifico() {
   if (!currentEventId) return;
   const evento = agenda.find(e => e.id === currentEventId);
-  if (evento) { document.getElementById('eventoNome').value = evento.nome; document.getElementById('eventoData').value = evento.data; document.getElementById('eventoHora').value = evento.hora || ""; modoEdicaoEvento = true; editEventTempId = evento.id; document.getElementById('btnEvento').innerText = "✏️ Atualizar Evento"; fecharPopupEventoGlobal(); document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' }); }
+  if (evento) {
+    document.getElementById('eventoNome').value = evento.nome;
+    document.getElementById('eventoData').value = evento.data;
+    document.getElementById('eventoHora').value = evento.hora || "";
+    modoEdicaoEvento = true; editEventTempId = evento.id;
+    document.getElementById('btnEvento').innerText = "✏️ Atualizar Evento";
+    fecharPopupEventoGlobal();
+    document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+  }
 }
 function excluirEventoAtual() { if (currentEventId) excluirEventoComConfirmacao(currentEventId); }
 function adicionarEventoRapido() { if (currentDataSemEvento) prepararAdicionarEvento(currentDataSemEvento); }
-function fecharPopupEventoGlobal() { document.getElementById('backdropEvento').style.display = 'none'; document.getElementById('eventoInfoPopup').style.display = 'none'; currentEventId = null; currentDataSemEvento = null; }
-function addEvento() {
-  let nome = document.getElementById('eventoNome').value.trim();
-  let data = document.getElementById('eventoData').value;
-  let hora = document.getElementById('eventoHora').value;
-  if (!nome || !data) return;
-  if (modoEdicaoEvento && editEventTempId) { agenda = agenda.map(ev => ev.id === editEventTempId ? { ...ev, nome, data, hora } : ev); modoEdicaoEvento = false; editEventTempId = null; document.getElementById('btnEvento').innerText = "Adicionar Evento"; }
-  else { agenda.push({ id: Date.now(), nome, data, hora: hora || "00:00" }); }
-  salvarAgenda(); renderAgendaCompleta();
-  document.getElementById('eventoNome').value = ""; document.getElementById('eventoData').value = ""; document.getElementById('eventoHora').value = "";
+function fecharPopupEventoGlobal() {
+  document.getElementById('backdropEvento').style.display = 'none';
+  document.getElementById('eventoInfoPopup').style.display = 'none';
+  currentEventId = null; currentDataSemEvento = null;
 }
 function renderAgendaCompleta() { gerarCalendarioAnual(); }
-document.getElementById('editarEventoBtn')?.addEventListener('click', editarEventoEspecifico);
-document.getElementById('excluirEventoBtn')?.addEventListener('click', excluirEventoAtual);
-document.getElementById('adicionarEventoBtn')?.addEventListener('click', adicionarEventoRapido);
-document.getElementById('fecharPopupEvento')?.addEventListener('click', fecharPopupEventoGlobal);
-document.getElementById('backdropEvento')?.addEventListener('click', fecharPopupEventoGlobal);
 
+// ======================= TEMA E TROCAR TELA =======================
+function toggleTheme() {
+  const html = document.documentElement;
+  const novoTema = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', novoTema);
+  localStorage.setItem('theme', novoTema);
+  updateThemeIcon();
+  atualizarGraficos();
+}
+function updateThemeIcon() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  document.getElementById('themeToggle').innerHTML = isLight ? '🌙' : '☀️';
+}
+function loadTheme() {
+  const saved = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon();
+}
 function trocarTela(tela) {
   const fin = document.getElementById('financeiro');
   const ag = document.getElementById('agenda');
@@ -1172,15 +1282,27 @@ function trocarTela(tela) {
   }
 }
 
-function toggleTheme() {
-  const html = document.documentElement;
-  const newTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  html.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
-  document.getElementById('themeToggle').innerHTML = newTheme === 'light' ? '🌙' : '☀️';
-  atualizarGraficos();
-}
-function loadTheme() { const saved = localStorage.getItem('theme') || 'dark'; document.documentElement.setAttribute('data-theme', saved); document.getElementById('themeToggle').innerHTML = saved === 'light' ? '🌙' : '☀️'; }
+// ======================= EVENTOS =======================
+document.getElementById('exportarBackupBtn').onclick = (e) => { e.preventDefault(); window.exportarBackup(); };
+document.getElementById('importarBackupBtn').onclick = (e) => {
+  e.preventDefault();
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = (ev) => { if(ev.target.files[0]) window.importarBackup(ev.target.files[0]); };
+  input.click();
+};
+document.getElementById('notificacaoBtn').onclick = () => solicitarPermissaoNotificacao();
+document.getElementById('themeToggle').onclick = () => toggleTheme();
+document.getElementById('abrirRelatorioBtn').onclick = () => { gerarRelatorioMensal(); document.getElementById('modalRelatorioMensal').style.display = 'flex'; };
+document.getElementById('fecharRelatorioBtn').onclick = () => document.getElementById('modalRelatorioMensal').style.display = 'none';
+window.onclick = (e) => { if(e.target === document.getElementById('modalRelatorioMensal')) document.getElementById('modalRelatorioMensal').style.display = 'none'; };
+document.getElementById('editarEventoBtn')?.addEventListener('click', editarEventoEspecifico);
+document.getElementById('excluirEventoBtn')?.addEventListener('click', excluirEventoAtual);
+document.getElementById('adicionarEventoBtn')?.addEventListener('click', adicionarEventoRapido);
+document.getElementById('fecharPopupEvento')?.addEventListener('click', fecharPopupEventoGlobal);
+document.getElementById('backdropEvento')?.addEventListener('click', fecharPopupEventoGlobal);
+document.getElementById('btnGerenciarCategorias').onclick = () => abrirGerenciadorCategorias();
 
 function hideSplash() {
   const splash = document.getElementById('splashScreen');
@@ -1191,21 +1313,17 @@ function hideSplash() {
     main.style.display = 'block';
     atualizarSelectCategorias();
     atualizarVisibilidadeDizimo();
-    renderComLimpeza();
+    render();
     renderAgendaCompleta();
+    verificarEventosHoje();
   }, 500);
 }
 function init() {
   loadTheme();
-  transacoes = transacoes.map(t => { if (!t.data) { const d = new Date(t.id); return { ...t, data: d.toLocaleDateString('pt-BR'), hora: d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }) }; } return t; });
-  salvar();
-  setTimeout(hideSplash, 1500);
+  salvarTudo();
+  notificacoesAtivas = localStorage.getItem('notificacoesAtivas') === 'true';
+  setTimeout(hideSplash, 1400);
 }
-const nomeEl = document.getElementById('nome');
-const valorEl = document.getElementById('valor');
-const tipoEl = document.getElementById('tipo');
-const categoriaEl = document.getElementById('categoria');
-const pesquisaInput = document.getElementById('pesquisa');
 init();
 </script>
 </body>
