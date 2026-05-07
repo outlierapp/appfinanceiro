@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Outlier Financeiro">
 <link rel="manifest" href="manifest.json">
-<title>Outlier Financeiro</title>
+<title>Outlier Financeiro + Dízimo clicável</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 * {
@@ -17,7 +17,6 @@
   transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Temas */
 :root {
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
@@ -50,11 +49,10 @@ body {
   margin: 0;
   padding: 12px;
   padding-bottom: 30px;
-  touch-action: pan-y pinch-zoom;
   min-height: 100vh;
 }
 
-/* Splash Screen personalizada (substitua a imagem de fundo se desejar) */
+/* Splash Screen */
 .splash-screen {
   position: fixed;
   top: 0;
@@ -67,24 +65,18 @@ body {
   align-items: center;
   z-index: 10000;
   transition: opacity 0.5s ease, visibility 0.5s ease;
-  /* Para usar uma imagem, descomente a linha abaixo e substitua o caminho */
-  /* background-image: url('sua-imagem.jpg'); background-size: cover; */
 }
-
 [data-theme="light"] .splash-screen {
   background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
 }
-
 .splash-content {
   text-align: center;
   animation: splashFadeIn 0.8s ease;
 }
-
 @keyframes splashFadeIn {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
 }
-
 .splash-icon {
   width: 120px;
   height: 120px;
@@ -96,13 +88,7 @@ body {
   margin: 0 auto 20px;
   box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
 }
-
-.splash-icon span {
-  font-size: 60px;
-  font-weight: bold;
-  color: white;
-}
-
+.splash-icon span { font-size: 60px; font-weight: bold; color: white; }
 .splash-title {
   font-size: 28px;
   font-weight: bold;
@@ -112,12 +98,7 @@ body {
   background-clip: text;
   color: transparent;
 }
-
-.splash-subtitle {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
+.splash-subtitle { font-size: 14px; color: var(--text-secondary); }
 .loading-bar {
   width: 200px;
   height: 3px;
@@ -126,7 +107,6 @@ body {
   margin: 30px auto 0;
   overflow: hidden;
 }
-
 .loading-progress {
   width: 0%;
   height: 100%;
@@ -134,20 +114,20 @@ body {
   border-radius: 3px;
   animation: loading 1.5s ease forwards;
 }
-
 @keyframes loading {
   0% { width: 0%; }
   100% { width: 100%; }
 }
 
-/* Header e demais estilos (mantidos originais) */
+/* Header e demais estilos */
 .header-app {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
 .header-app h1 {
   font-size: 1.5rem;
   margin: 0;
@@ -156,14 +136,13 @@ body {
   background-clip: text;
   color: transparent;
 }
-
 .theme-toggle {
   background: var(--bg-input);
   border: none;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -171,7 +150,6 @@ body {
   color: var(--text-primary);
   padding: 0;
 }
-
 .theme-toggle:active { transform: scale(0.95); }
 
 input, select, button { font-size: 16px; }
@@ -181,7 +159,6 @@ input, select, button { font-size: 16px; }
   gap: 12px;
   margin-bottom: 20px;
 }
-
 .menu button {
   flex: 1;
   padding: 12px;
@@ -191,7 +168,6 @@ input, select, button { font-size: 16px; }
   font-size: 1rem;
   cursor: pointer;
 }
-
 .ativo { background: #22c55e; color: #0f172a; }
 .inativo { background: var(--bg-input); color: var(--text-primary); }
 
@@ -201,19 +177,16 @@ input, select, button { font-size: 16px; }
   gap: 12px;
   margin-bottom: 12px;
 }
-
 .card {
   padding: 16px 12px;
   border-radius: 24px;
   font-weight: 600;
   box-shadow: var(--card-shadow);
   background: var(--bg-card);
-  cursor: pointer;
   transition: transform 0.1s ease;
+  position: relative;
 }
-
 .card:active { transform: scale(0.98); }
-
 .saldo {
   grid-column: span 2;
   background: linear-gradient(135deg, #22c55e, #15803d);
@@ -221,22 +194,90 @@ input, select, button { font-size: 16px; }
   text-align: center;
   color: white;
 }
+.entrada { border-left: 5px solid #22c55e; cursor: pointer; }
+.saida { border-left: 5px solid #ef4444; cursor: pointer; }
+.dizimo {
+  border-left: 5px solid #eab308;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.dizimo span:first-child { flex: 1; }
+.btn-config-dizimo {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 30px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  padding: 0;
+}
+.btn-config-dizimo:active { transform: scale(0.9); }
 
-.entrada { border-left: 5px solid #22c55e; }
-.saida { border-left: 5px solid #ef4444; }
-.dizimo { border-left: 5px solid #eab308; }
+/* Botão reativar (quando desativado) */
+.reativar-dizimo-btn {
+  background: var(--warning);
+  color: #0f172a;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin-top: 8px;
+}
+.reativar-dizimo-btn:active { transform: scale(0.96); }
 
+/* Modal pequeno de confirmação para desativar */
+.modal-pequeno {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2300;
+  backdrop-filter: blur(2px);
+}
+.modal-pequeno-card {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 36px;
+  width: 280px;
+  text-align: center;
+}
+.modal-pequeno-card p { margin-bottom: 20px; }
+.botoes-duplos {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.botoes-duplos button {
+  width: auto;
+  padding: 10px 20px;
+}
+
+/* Box principal, inputs, etc */
 .box {
   background: var(--bg-card);
   padding: 18px;
   border-radius: 28px;
   margin-top: 18px;
 }
-
-.input-group {
-  margin-bottom: 12px;
-}
-
+.input-group { margin-bottom: 12px; }
 .input-group label {
   display: block;
   font-size: 0.8rem;
@@ -244,7 +285,6 @@ input, select, button { font-size: 16px; }
   margin-bottom: 5px;
   margin-left: 5px;
 }
-
 input, select {
   width: 100%;
   padding: 14px;
@@ -256,9 +296,7 @@ input, select {
   font-size: 1rem;
   outline: none;
 }
-
 input::placeholder { color: var(--text-secondary); }
-
 button {
   width: 100%;
   padding: 14px;
@@ -270,18 +308,165 @@ button {
   font-size: 1rem;
   cursor: pointer;
 }
-
 button:active { transform: scale(0.97); }
 
+/* Gerenciador de categorias */
+.categoria-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.categoria-wrapper select { flex: 1; margin-bottom: 0; }
+.btn-gerenciar {
+  width: auto;
+  padding: 14px 16px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  margin: 0;
+}
+.modal-categorias {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2100;
+  backdrop-filter: blur(2px);
+}
+.modal-categorias-content {
+  background: var(--bg-card);
+  border-radius: 36px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+.modal-categorias-content h3 { margin-top: 0; color: #22c55e; }
+.lista-categorias { max-height: 300px; overflow-y: auto; margin: 20px 0; }
+.item-categoria {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-input);
+  padding: 10px 16px;
+  border-radius: 40px;
+  margin-bottom: 8px;
+}
+.btn-remover-cat {
+  background: transparent;
+  color: #ef4444;
+  width: 36px;
+  padding: 6px;
+  font-size: 1.2rem;
+  border-radius: 50%;
+}
+.nova-categoria-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.nova-categoria-input input { flex: 1; margin-bottom: 0; }
+.nova-categoria-input button { width: auto; padding: 14px 20px; }
+.categoria-padrao { opacity: 0.7; }
+.fechar-modal {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  margin-top: 12px;
+}
+
+/* Modal relatório mensal */
+.modal-relatorio {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2200;
+  backdrop-filter: blur(2px);
+}
+.modal-relatorio-conteudo {
+  background: var(--bg-card);
+  width: 90%;
+  max-width: 500px;
+  border-radius: 32px;
+  padding: 20px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+}
+.modal-relatorio-conteudo h3 {
+  margin-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fechar-relatorio {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.total-anual {
+  background: var(--bg-input);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.total-anual span { font-size: 1.8rem; font-weight: 800; display: block; }
+.mes-item {
+  background: var(--bg-primary);
+  border-radius: 18px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+}
+.mes-item:hover { background: var(--bg-input); }
+.mes-cabecalho { display: flex; justify-content: space-between; font-weight: 600; }
+.mes-detalhe {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.9rem;
+  display: none;
+}
+.mes-detalhe.ativo { display: block; }
+hr { margin: 8px 0; }
+
+/* Histórico */
+.titulo-historico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.btn-relatorio-historico {
+  background: #0077b6;
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 40px;
+  width: auto;
+}
 .grafico-container { text-align: center; margin-bottom: 15px; }
 .grafico-titulo {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 15px;
   display: flex;
   justify-content: center;
   gap: 30px;
   flex-wrap: wrap;
+  margin-bottom: 15px;
 }
 .legenda-entrada, .legenda-saida {
   display: inline-flex;
@@ -293,14 +478,9 @@ button:active { transform: scale(0.97); }
 }
 .legenda-entrada { background: rgba(34, 197, 94, 0.1); }
 .legenda-saida { background: rgba(239, 68, 68, 0.1); }
-.cor-entrada, .cor-saida {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-}
-.cor-entrada { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
-.cor-saida { background: #ef4444; box-shadow: 0 0 5px #ef4444; }
-
+.cor-entrada, .cor-saida { width: 22px; height: 22px; border-radius: 50%; }
+.cor-entrada { background: #22c55e; }
+.cor-saida { background: #ef4444; }
 .graficos-duplos { display: flex; flex-direction: column; gap: 25px; margin-top: 10px; }
 .grafico-card {
   background: var(--bg-primary);
@@ -308,13 +488,7 @@ button:active { transform: scale(0.97); }
   padding: 12px;
   box-shadow: var(--card-shadow);
 }
-.grafico-card h4 {
-  margin: 0 0 10px 0;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
 canvas { max-height: 200px; width: 100%; }
-
 .linha-historico {
   background: var(--bg-primary);
   border-radius: 20px;
@@ -326,7 +500,7 @@ canvas { max-height: 200px; width: 100%; }
   border: 1px solid var(--border-color);
 }
 .info-principal { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.descricao-cat { font-weight: 700; font-size: 1rem; }
+.descricao-cat { font-weight: 700; }
 .valor-item { font-weight: 800; font-size: 1.1rem; }
 .data-hora-item { font-size: 0.7rem; color: var(--text-secondary); display: flex; gap: 8px; }
 .btn-opcoes {
@@ -337,7 +511,6 @@ canvas { max-height: 200px; width: 100%; }
   color: var(--text-secondary);
   cursor: pointer;
 }
-
 .modal-confirmacao {
   position: fixed;
   top: 0;
@@ -357,18 +530,12 @@ canvas { max-height: 200px; width: 100%; }
   border-radius: 36px;
   width: 280px;
   text-align: center;
-  animation: modalFadeIn 0.2s ease;
 }
-@keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-.modal-card p { font-size: 1.2rem; margin-bottom: 24px; }
 .modal-botoes { display: flex; gap: 16px; justify-content: center; }
-.modal-botoes button { width: auto; padding: 10px 24px; }
 .btn-sim { background: #22c55e; color: black; }
 .btn-nao { background: #ef4444; color: white; }
 
+/* Calendário e eventos */
 .calendario-wrapper {
   background: var(--bg-card);
   border-radius: 28px;
@@ -413,7 +580,6 @@ canvas { max-height: 200px; width: 100%; }
 }
 .dia-com-evento { background: #22c55e; color: #0f172a; font-weight: bold; }
 .dia-vazio { background: transparent; cursor: default; }
-
 .evento-info-popup {
   position: fixed;
   bottom: 0;
@@ -454,7 +620,6 @@ canvas { max-height: 200px; width: 100%; }
 </head>
 <body>
 
-<!-- SPLASH SCREEN -->
 <div id="splashScreen" class="splash-screen">
   <div class="splash-content">
     <div class="splash-icon"><span>O</span></div>
@@ -464,7 +629,6 @@ canvas { max-height: 200px; width: 100%; }
   </div>
 </div>
 
-<!-- CONTEÚDO PRINCIPAL -->
 <div id="mainContent" style="display: none;">
 <div class="header-app">
   <h1>💰 Outlier Financeiro</h1>
@@ -477,11 +641,11 @@ canvas { max-height: 200px; width: 100%; }
 </div>
 
 <div id="financeiro">
-<div class="resumo">
+<div class="resumo" id="resumoContainer">
   <div class="card saldo">💰 Saldo: R$ <span id="saldo">0</span></div>
   <div class="card entrada">📈 Entradas: R$ <span id="entradas">0</span></div>
   <div class="card saida">📉 Saídas: R$ <span id="saidas">0</span></div>
-  <div class="card dizimo" onclick="mostrarDetalhesDizimo()">⛪ Dízimo: R$ <span id="dizimo">0</span></div>
+  <!-- Card do Dízimo inserido dinamicamente -->
 </div>
 
 <div class="box">
@@ -491,14 +655,10 @@ canvas { max-height: 200px; width: 100%; }
     <option>Entrada</option>
     <option>Saída</option>
   </select>
-  <select id="categoria">
-    <option>Salário</option><option>Dízimo</option><option>Oferta</option>
-    <option>Conta de Água</option><option>Conta de Luz</option><option>Mercado</option>
-    <option>Transporte</option>
-    <option>Serviço</option><option>Venda</option><option>Presente</option>
-    <option>Lanche</option><option>Investimento</option><option>Remédio</option>
-    <option>Fundo Emergencial</option>
-  </select>
+  <div class="categoria-wrapper">
+    <select id="categoria"></select>
+    <button type="button" class="btn-gerenciar" onclick="abrirGerenciadorCategorias()">📝</button>
+  </div>
   <button onclick="add()">+ Adicionar</button>
 </div>
 
@@ -516,7 +676,10 @@ canvas { max-height: 200px; width: 100%; }
 </div>
 
 <div class="box">
-  <h3>📋 Histórico</h3>
+  <div class="titulo-historico">
+    <h3>📋 Histórico</h3>
+    <button class="btn-relatorio-historico" id="abrirRelatorioBtn">📊 Relatório mensal</button>
+  </div>
   <input id="pesquisa" placeholder="Buscar descrição ou categoria..." oninput="renderSemLimparPesquisa()">
   <div id="lista" style="max-height: 380px; overflow-y: auto;"></div>
 </div>
@@ -533,9 +696,19 @@ canvas { max-height: 200px; width: 100%; }
 <div class="calendario-wrapper" id="calendarioContainer"></div>
 </div>
 
+<!-- Modais -->
 <div id="modalConfirmacao" style="display: none;"></div>
 <div id="modalConfirmacaoEvento" style="display: none;"></div>
-<div id="modalDizimo" style="display: none;"></div> <!-- Modal para detalhes do dízimo -->
+<div id="modalDizimo" style="display: none;"></div>
+<div id="modalGerenciarCategorias" style="display: none;"></div>
+<div id="modalRelatorioMensal" class="modal-relatorio">
+  <div class="modal-relatorio-conteudo">
+    <h3>📊 Relatório Mensal <button class="fechar-relatorio" id="fecharRelatorioBtn">&times;</button></h3>
+    <div id="totalAnualContainer" class="total-anual"></div>
+    <div id="mesesLista"></div>
+    <small>✅ Clique em cada mês para ver detalhe de entradas e saídas</small>
+  </div>
+</div>
 
 <div id="backdropEvento" class="popup-backdrop"></div>
 <div id="eventoInfoPopup" class="evento-info-popup">
@@ -550,11 +723,8 @@ canvas { max-height: 200px; width: 100%; }
 </div>
 
 <script>
-// -------------------------------------------------------------
-// 1. PWA - MANIFEST e SERVICE WORKER (gerados dinamicamente)
-// -------------------------------------------------------------
+// ======================= PWA =======================
 (async function setupPWA() {
-  // Gerar ícones em PNG via canvas (tamanhos padrão)
   function generateIcon(size, bgColor, text, textColor) {
     return new Promise((resolve) => {
       const canvas = document.createElement('canvas');
@@ -574,56 +744,102 @@ canvas { max-height: 200px; width: 100%; }
       });
     });
   }
-
   const icons = await Promise.all([72,96,128,192,512].map(s => generateIcon(s, '#22c55e', 'O', '#0f172a')));
-  
-  // Manifest.json
   const manifestData = {
     name: "Outlier Financeiro",
     short_name: "OutlierFin",
-    description: "Controle financeiro e agenda de eventos",
+    description: "Controle financeiro e agenda",
     start_url: ".",
     display: "standalone",
     theme_color: "#0f172a",
     background_color: "#0f172a",
-    icons: icons.map(icon => ({
-      src: icon.url,
-      sizes: `${icon.size}x${icon.size}`,
-      type: "image/png"
-    }))
+    icons: icons.map(icon => ({ src: icon.url, sizes: `${icon.size}x${icon.size}`, type: "image/png" }))
   };
   const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: "application/json"});
   const manifestURL = URL.createObjectURL(manifestBlob);
-  const manifestLink = document.querySelector('link[rel="manifest"]');
+  let manifestLink = document.querySelector('link[rel="manifest"]');
   if (manifestLink) manifestLink.href = manifestURL;
-  else {
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = manifestURL;
-    document.head.appendChild(link);
-  }
-
-  // Service Worker para cache offline
-  const swCode = `
-    const CACHE_NAME = 'outlier-fin-v1';
-    const urlsToCache = ['.', 'index.html', 'https://cdn.jsdelivr.net/npm/chart.js'];
-    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache))));
-    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
-  `;
-  const swBlob = new Blob([swCode], {type: 'application/javascript'});
+  else { const link = document.createElement('link'); link.rel = 'manifest'; link.href = manifestURL; document.head.appendChild(link); }
+  const swCode = `const CACHE_NAME='outlier-fin-v1';const urlsToCache=['.','index.html','https://cdn.jsdelivr.net/npm/chart.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(urlsToCache))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+  const swBlob = new Blob([swCode], {type:'application/javascript'});
   const swURL = URL.createObjectURL(swBlob);
-  if ('serviceWorker' in navigator) {
-    try {
-      await navigator.serviceWorker.register(swURL);
-      console.log('Service Worker registrado');
-    } catch(err) { console.log('SW falhou:', err); }
-  }
+  if ('serviceWorker' in navigator) try { await navigator.serviceWorker.register(swURL); } catch(err) {}
 })();
 
-// -------------------------------------------------------------
-// 2. LÓGICA DO DÍZIMO INTELIGENTE
-// -------------------------------------------------------------
+// ======================= Estado do Dízimo =======================
+let dizimoAtivo = localStorage.getItem('dizimoAtivo') !== 'false'; // default true
+
+function atualizarVisibilidadeDizimo() {
+  const resumoDiv = document.getElementById('resumoContainer');
+  let cardDizimoExistente = document.getElementById('cardDizimo');
+  let btnReativar = document.getElementById('btnReativarDizimo');
+  if (dizimoAtivo) {
+    if (btnReativar) btnReativar.remove();
+    if (!cardDizimoExistente) {
+      const dizimoCard = document.createElement('div');
+      dizimoCard.id = 'cardDizimo';
+      dizimoCard.className = 'card dizimo';
+      dizimoCard.innerHTML = `<span>⛪ Dízimo: R$ <span id="dizimo">0</span></span>
+                              <button class="btn-config-dizimo" id="engrenagemDizimo">⚙️</button>`;
+      // Clique no card (exceto na engrenagem) abre detalhes
+      dizimoCard.addEventListener('click', (e) => {
+        // Se o clique foi na engrenagem, não abrir o detalhe
+        if (e.target === document.getElementById('engrenagemDizimo') || e.target.closest('.btn-config-dizimo')) return;
+        mostrarDetalhesDizimo();
+      });
+      const engrenagem = dizimoCard.querySelector('#engrenagemDizimo');
+      engrenagem.addEventListener('click', (e) => {
+        e.stopPropagation();
+        abrirMenuDizimo();
+      });
+      resumoDiv.appendChild(dizimoCard);
+    }
+    atualizarCardDizimo();
+  } else {
+    if (cardDizimoExistente) cardDizimoExistente.remove();
+    if (!btnReativar) {
+      const btn = document.createElement('button');
+      btn.id = 'btnReativarDizimo';
+      btn.className = 'reativar-dizimo-btn';
+      btn.innerHTML = '⛪ Reativar Dízimo';
+      btn.onclick = () => ativarDizimo();
+      resumoDiv.appendChild(btn);
+    }
+  }
+}
+
+function abrirMenuDizimo() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-pequeno';
+  modal.innerHTML = `
+    <div class="modal-pequeno-card">
+      <p>⚙️ Opções do Dízimo</p>
+      <div class="botoes-duplos">
+        <button id="desativarDizimoBtn" style="background:#ef4444;">Desativar</button>
+        <button id="fecharMenuBtn">Fechar</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  document.getElementById('desativarDizimoBtn').onclick = () => {
+    dizimoAtivo = false;
+    localStorage.setItem('dizimoAtivo', 'false');
+    atualizarVisibilidadeDizimo();
+    modal.remove();
+    render();
+  };
+  document.getElementById('fecharMenuBtn').onclick = () => modal.remove();
+}
+
+function ativarDizimo() {
+  dizimoAtivo = true;
+  localStorage.setItem('dizimoAtivo', 'true');
+  atualizarVisibilidadeDizimo();
+  render();
+}
+
 function calcularDizimo() {
+  if (!dizimoAtivo) return { totalEntradas:0, dizimoDevido:0, totalDizimoPago:0, faltaPagar:0 };
   let totalEntradas = 0;
   let totalDizimoPago = 0;
   transacoes.forEach(t => {
@@ -636,19 +852,18 @@ function calcularDizimo() {
 }
 
 function mostrarDetalhesDizimo() {
+  if (!dizimoAtivo) return;
   const { totalEntradas, dizimoDevido, totalDizimoPago, faltaPagar } = calcularDizimo();
   const modalDiv = document.getElementById('modalDizimo');
   modalDiv.innerHTML = `
     <div class="modal-confirmacao">
       <div class="modal-card">
-        <p style="font-size:1rem;">📊 <strong>Controle do Dízimo</strong></p>
+        <p style="font-size:1rem;"><strong>📊 Controle do Dízimo</strong></p>
         <p>💰 Total de entradas: R$ ${totalEntradas.toFixed(2)}</p>
         <p>⛪ Dízimo devido (10%): R$ ${dizimoDevido.toFixed(2)}</p>
         <p>✅ Dízimo já pago: R$ ${totalDizimoPago.toFixed(2)}</p>
-        <p style="color:${faltaPagar > 0 ? '#ef4444' : '#22c55e'}">⚠️ FALTA PAGAR: R$ ${faltaPagar.toFixed(2)}</p>
-        <div class="modal-botoes">
-          <button class="btn-sim" id="fecharModalDizimo">Fechar</button>
-        </div>
+        <p style="color:${faltaPagar > 0 ? '#ef4444' : '#22c55e'}"><strong>⚠️ FALTA PAGAR: R$ ${faltaPagar.toFixed(2)}</strong></p>
+        <div class="modal-botoes"><button class="btn-sim" id="fecharModalDizimo">Fechar</button></div>
       </div>
     </div>
   `;
@@ -659,30 +874,61 @@ function mostrarDetalhesDizimo() {
   };
 }
 
-// Atualiza o valor exibido no card do dízimo (mostra o devido, não o pago)
 function atualizarCardDizimo() {
+  if (!dizimoAtivo) return;
   const { dizimoDevido } = calcularDizimo();
-  document.getElementById('dizimo').innerText = dizimoDevido.toFixed(2);
+  const spanDizimo = document.getElementById('dizimo');
+  if (spanDizimo) spanDizimo.innerText = dizimoDevido.toFixed(2);
 }
 
-// -------------------------------------------------------------
-// 3. CÓDIGO ORIGINAL (com pequenas adaptações para o dízimo)
-// -------------------------------------------------------------
+// ======================= Categorias, transações, etc. =======================
+let categoriasPadrao = ["Salário","Dízimo","Oferta","Conta de Água","Conta de Luz","Mercado","Transporte","Serviço","Venda","Presente","Lanche","Investimento","Remédio","Fundo Emergencial"];
+let categoriasPersonalizadas = JSON.parse(localStorage.getItem('categoriasPersonalizadas')) || [];
+function obterTodasCategorias() { return [...categoriasPadrao, ...categoriasPersonalizadas]; }
+function salvarCategoriasPersonalizadas() { localStorage.setItem('categoriasPersonalizadas', JSON.stringify(categoriasPersonalizadas)); atualizarSelectCategorias(); }
+function atualizarSelectCategorias() {
+  const selectCat = document.getElementById('categoria');
+  if (!selectCat) return;
+  const todas = obterTodasCategorias();
+  selectCat.innerHTML = '';
+  todas.forEach(cat => { const option = document.createElement('option'); option.value = cat; option.textContent = cat; selectCat.appendChild(option); });
+}
+function adicionarCategoria(novaCat) {
+  if (!novaCat || novaCat.trim() === "") return false;
+  novaCat = novaCat.trim();
+  if (obterTodasCategorias().includes(novaCat)) return false;
+  categoriasPersonalizadas.push(novaCat);
+  salvarCategoriasPersonalizadas();
+  return true;
+}
+function removerCategoria(cat) {
+  if (categoriasPadrao.includes(cat)) { alert("Categorias padrão não podem ser removidas."); return false; }
+  const index = categoriasPersonalizadas.indexOf(cat);
+  if (index !== -1) { categoriasPersonalizadas.splice(index,1); salvarCategoriasPersonalizadas(); return true; }
+  return false;
+}
+function abrirGerenciadorCategorias() {
+  const modalDiv = document.getElementById('modalGerenciarCategorias');
+  const todas = obterTodasCategorias();
+  const listaHtml = todas.map(cat => `
+    <div class="item-categoria ${categoriasPadrao.includes(cat) ? 'categoria-padrao' : ''}">
+      <span>${escapeHtml(cat)}</span>
+      ${!categoriasPadrao.includes(cat) ? `<button class="btn-remover-cat" onclick="removerCategoriaUi('${escapeHtml(cat)}')">✖</button>` : '<span style="width:36px;"></span>'}
+    </div>
+  `).join('');
+  modalDiv.innerHTML = `<div class="modal-categorias"><div class="modal-categorias-content"><h3>📁 Gerenciar Categorias</h3><div class="lista-categorias">${listaHtml || '<div>Nenhuma categoria personalizada</div>'}</div><div class="nova-categoria-input"><input type="text" id="novaCategoriaInput" placeholder="Nova categoria"><button onclick="adicionarCategoriaUi()">➕ Adicionar</button></div><button class="fechar-modal" onclick="fecharGerenciadorCategorias()">Fechar</button></div></div>`;
+  modalDiv.style.display = 'flex';
+}
+function fecharGerenciadorCategorias() { const d = document.getElementById('modalGerenciarCategorias'); d.style.display = 'none'; d.innerHTML = ''; }
+function adicionarCategoriaUi() { const input = document.getElementById('novaCategoriaInput'); if(!input) return; const nova = input.value.trim(); if(!nova) alert("Digite um nome."); else if(adicionarCategoria(nova)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } else alert("Categoria já existe!"); }
+function removerCategoriaUi(cat) { if(removerCategoria(cat)) { fecharGerenciadorCategorias(); abrirGerenciadorCategorias(); } }
+
+// Dados principais
 let transacoes = JSON.parse(localStorage.getItem('dados')) || [];
 let agenda = JSON.parse(localStorage.getItem('agenda')) || [];
 let filtroAtual = null;
-
-let pendingDeleteId = null, pendingDeleteEventoId = null;
-let currentEventId = null, currentDataSemEvento = null;
-let modoEdicaoEvento = false, editEventTempId = null;
-
+let pendingDeleteId = null, pendingDeleteEventoId = null, currentEventId = null, currentDataSemEvento = null, modoEdicaoEvento = false, editEventTempId = null;
 let chartBarras = null, chartPizza = null;
-
-const nomeEl = document.getElementById('nome');
-const valorEl = document.getElementById('valor');
-const tipoEl = document.getElementById('tipo');
-const categoriaEl = document.getElementById('categoria');
-const pesquisaInput = document.getElementById('pesquisa');
 
 function salvar() { localStorage.setItem('dados', JSON.stringify(transacoes)); atualizarCardDizimo(); }
 function salvarAgenda() { localStorage.setItem('agenda', JSON.stringify(agenda)); }
@@ -690,11 +936,7 @@ function salvarAgenda() { localStorage.setItem('agenda', JSON.stringify(agenda))
 function renderSemLimparPesquisa() { render(); }
 function renderComLimpeza() { if(pesquisaInput) pesquisaInput.value = ""; render(); }
 
-function filtrarPorTipo(tipo) {
-  filtroAtual = (filtroAtual === tipo) ? null : tipo;
-  atualizarGraficos();
-}
-
+function filtrarPorTipo(tipo) { filtroAtual = (filtroAtual === tipo) ? null : tipo; atualizarGraficos(); }
 function obterDadosFiltrados() {
   let dados = {};
   let transacoesFiltradas = transacoes;
@@ -712,7 +954,6 @@ function atualizarGraficos() {
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
   const textColor = isLight ? '#0f172a' : '#ffffff';
   const gridColor = isLight ? '#cbd5e1' : '#334155';
-  
   if (chartBarras) chartBarras.destroy();
   const ctxBarras = document.getElementById('graficoBarras');
   if (labels.length === 0) {
@@ -720,7 +961,6 @@ function atualizarGraficos() {
   } else {
     chartBarras = new Chart(ctxBarras, { type:'bar', data:{ labels, datasets:[{ label: filtroAtual ? `${filtroAtual} por categoria` : 'Total por categoria', data: valores, backgroundColor: corBase, borderRadius: 10 }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:textColor } }, tooltip:{ callbacks:{ label:(ctx)=>`R$ ${ctx.raw.toFixed(2)}` } } }, scales:{ y:{ beginAtZero:true, grid:{ color:gridColor }, ticks:{ color:textColor } }, x:{ ticks:{ color:textColor, rotation:25 } } } } });
   }
-  
   if (chartPizza) chartPizza.destroy();
   const ctxPizza = document.getElementById('graficoPizza');
   if (labels.length === 0) {
@@ -739,7 +979,6 @@ function excluirComConfirmacao(id) {
   document.getElementById('confirmarNao').onclick = () => fecharModal();
 }
 function fecharModal() { const modalDiv = document.getElementById('modalConfirmacao'); modalDiv.style.display = 'none'; modalDiv.innerHTML = ''; pendingDeleteId = null; }
-
 function excluirEventoComConfirmacao(id) {
   pendingDeleteEventoId = id;
   const modalDiv = document.getElementById('modalConfirmacaoEvento');
@@ -782,12 +1021,48 @@ function render() {
   document.getElementById('saldo').innerText = (entradas - saidas).toFixed(2);
   document.getElementById('entradas').innerText = entradas.toFixed(2);
   document.getElementById('saidas').innerText = saidas.toFixed(2);
-  atualizarCardDizimo();   // Atualiza o card do dízimo a cada render
+  if (dizimoAtivo) atualizarCardDizimo();
   atualizarGraficos();
 }
 
 function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, (m) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
 
+// Relatório mensal
+function gerarRelatorioMensal() {
+  function parseDataBr(dataStr) { const partes = dataStr.split('/'); if (partes.length===3) return new Date(parseInt(partes[2]), parseInt(partes[1])-1, parseInt(partes[0])); return new Date(); }
+  const resumoPorMes = new Map();
+  let totalAnualEntrada = 0, totalAnualSaida = 0;
+  transacoes.forEach(t => {
+    const dataObj = parseDataBr(t.data);
+    const ano = dataObj.getFullYear(), mes = dataObj.getMonth()+1;
+    const mesStr = `${ano}-${mes.toString().padStart(2,'0')}`;
+    const nomeMes = dataObj.toLocaleString('pt-BR', { month:'long' });
+    if (!resumoPorMes.has(mesStr)) resumoPorMes.set(mesStr, { ano, mes, nomeMes, entrada:0, saida:0, transacoes:[] });
+    const mesData = resumoPorMes.get(mesStr);
+    if (t.tipo === 'Entrada') { mesData.entrada += t.valor; totalAnualEntrada += t.valor; }
+    else { mesData.saida += t.valor; totalAnualSaida += t.valor; }
+    mesData.transacoes.push(t);
+  });
+  const totalAnual = totalAnualEntrada - totalAnualSaida;
+  document.getElementById('totalAnualContainer').innerHTML = `<strong>💰 VALOR ANUAL</strong><span style="color:${totalAnual>=0?'#22c55e':'#ef4444'}">R$ ${totalAnual.toFixed(2)}</span><small>Entradas: +R$${totalAnualEntrada.toFixed(2)} | Saídas: -R$${totalAnualSaida.toFixed(2)}</small>`;
+  const containerMeses = document.getElementById('mesesLista');
+  containerMeses.innerHTML = '';
+  const mesesOrdenados = Array.from(resumoPorMes.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
+  for (let [key, dados] of mesesOrdenados) {
+    const saldoMes = dados.entrada - dados.saida;
+    const mesDiv = document.createElement('div'); mesDiv.className = 'mes-item';
+    mesDiv.innerHTML = `<div class="mes-cabecalho"><span>📅 ${dados.nomeMes.charAt(0).toUpperCase()+dados.nomeMes.slice(1)}/${dados.ano}</span><span>Saldo: R$ ${saldoMes.toFixed(2)}</span></div><div class="mes-resumo" style="font-size:0.8rem;">Entradas: +R$${dados.entrada.toFixed(2)} | Saídas: -R$${dados.saida.toFixed(2)}</div><div class="mes-detalhe"><strong>📌 Total de Entradas:</strong> R$ ${dados.entrada.toFixed(2)}<br><strong>📌 Total de Saídas:</strong> R$ ${dados.saida.toFixed(2)}<br><hr><em>Transações do mês:</em><br>${dados.transacoes.map(tx=>`<span style="color:${tx.tipo==='Entrada'?'#22c55e':'#ef4444'}">${tx.tipo==='Entrada'?'+':'-'} R$ ${tx.valor.toFixed(2)}</span> - ${tx.nome} (${tx.categoria}) - ${tx.data}<br>`).join('')}</div>`;
+    mesDiv.querySelector('.mes-detalhe').style.display = 'none';
+    mesDiv.addEventListener('click', (e) => { e.stopPropagation(); const detalhe = mesDiv.querySelector('.mes-detalhe'); detalhe.style.display = detalhe.style.display === 'none' ? 'block' : 'none'; });
+    containerMeses.appendChild(mesDiv);
+  }
+}
+const modalRelatorio = document.getElementById('modalRelatorioMensal');
+document.getElementById('abrirRelatorioBtn').onclick = () => { gerarRelatorioMensal(); modalRelatorio.style.display = 'flex'; };
+document.getElementById('fecharRelatorioBtn').onclick = () => modalRelatorio.style.display = 'none';
+window.onclick = (e) => { if(e.target === modalRelatorio) modalRelatorio.style.display = 'none'; };
+
+// Agenda e calendário (mantido)
 function gerarCalendarioAnual() {
   const container = document.getElementById('calendarioContainer');
   if (!container) return;
@@ -818,7 +1093,6 @@ function gerarCalendarioAnual() {
     container.appendChild(divMes);
   }
 }
-
 function abrirPopupEventosDoDia(dataSelecionada) {
   const eventosDia = agenda.filter(ev => ev.data === dataSelecionada);
   const dataObj = new Date(dataSelecionada + "T12:00:00");
@@ -828,7 +1102,7 @@ function abrirPopupEventosDoDia(dataSelecionada) {
   modoEdicaoEvento = false; editEventTempId = null;
   document.getElementById('btnEvento').innerText = "Adicionar Evento";
   if (eventosDia.length === 0) {
-    detalhesDiv.innerHTML = `<div style="text-align:center; padding:20px;"><div style="font-size:3rem;">📅</div><div><strong>${diaSemana}, ${dataBr}</strong></div><div style="margin-top:15px; color:var(--text-secondary);">Nenhum evento</div><div style="margin-top:15px;"><button onclick="prepararAdicionarEvento('${dataSelecionada}')" style="background:#22c55e; padding:10px 20px; width:auto;">➕ Adicionar</button></div></div>`;
+    detalhesDiv.innerHTML = `<div style="text-align:center; padding:20px;"><div style="font-size:3rem;">📅</div><div><strong>${diaSemana}, ${dataBr}</strong></div><div style="margin-top:15px;"><button onclick="prepararAdicionarEvento('${dataSelecionada}')" style="background:#22c55e; padding:10px 20px; width:auto;">➕ Adicionar</button></div></div>`;
     currentEventId = null; currentDataSemEvento = dataSelecionada;
     document.getElementById('editarEventoBtn').style.display = 'none';
     document.getElementById('excluirEventoBtn').style.display = 'none';
@@ -846,7 +1120,6 @@ function abrirPopupEventosDoDia(dataSelecionada) {
   document.getElementById('backdropEvento').style.display = 'block';
   document.getElementById('eventoInfoPopup').style.display = 'flex';
 }
-
 function prepararAdicionarEvento(dataISO) {
   document.getElementById('eventoData').value = dataISO;
   document.getElementById('eventoNome').value = "";
@@ -856,24 +1129,14 @@ function prepararAdicionarEvento(dataISO) {
   fecharPopupEventoGlobal();
   document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
 }
-
 function editarEventoEspecifico() {
-  if (!currentEventId) { alert("Nenhum evento selecionado."); return; }
+  if (!currentEventId) return;
   const evento = agenda.find(e => e.id === currentEventId);
-  if (!evento) return;
-  document.getElementById('eventoNome').value = evento.nome;
-  document.getElementById('eventoData').value = evento.data;
-  document.getElementById('eventoHora').value = evento.hora || "";
-  modoEdicaoEvento = true; editEventTempId = evento.id;
-  document.getElementById('btnEvento').innerText = "✏️ Atualizar Evento";
-  fecharPopupEventoGlobal();
-  document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+  if (evento) { document.getElementById('eventoNome').value = evento.nome; document.getElementById('eventoData').value = evento.data; document.getElementById('eventoHora').value = evento.hora || ""; modoEdicaoEvento = true; editEventTempId = evento.id; document.getElementById('btnEvento').innerText = "✏️ Atualizar Evento"; fecharPopupEventoGlobal(); document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' }); }
 }
-
-function excluirEventoAtual() { if (currentEventId) excluirEventoComConfirmacao(currentEventId); else alert("Nenhum evento selecionado."); }
-function adicionarEventoRapido() { if (currentDataSemEvento) prepararAdicionarEvento(currentDataSemEvento); else alert("Selecione uma data primeiro."); }
+function excluirEventoAtual() { if (currentEventId) excluirEventoComConfirmacao(currentEventId); }
+function adicionarEventoRapido() { if (currentDataSemEvento) prepararAdicionarEvento(currentDataSemEvento); }
 function fecharPopupEventoGlobal() { document.getElementById('backdropEvento').style.display = 'none'; document.getElementById('eventoInfoPopup').style.display = 'none'; currentEventId = null; currentDataSemEvento = null; }
-
 function addEvento() {
   let nome = document.getElementById('eventoNome').value.trim();
   let data = document.getElementById('eventoData').value;
@@ -884,9 +1147,7 @@ function addEvento() {
   salvarAgenda(); renderAgendaCompleta();
   document.getElementById('eventoNome').value = ""; document.getElementById('eventoData').value = ""; document.getElementById('eventoHora').value = "";
 }
-
 function renderAgendaCompleta() { gerarCalendarioAnual(); }
-
 document.getElementById('editarEventoBtn')?.addEventListener('click', editarEventoEspecifico);
 document.getElementById('excluirEventoBtn')?.addEventListener('click', excluirEventoAtual);
 document.getElementById('adicionarEventoBtn')?.addEventListener('click', adicionarEventoRapido);
@@ -911,24 +1172,16 @@ function trocarTela(tela) {
   }
 }
 
-// TEMA CLARO/ESCURO
 function toggleTheme() {
   const html = document.documentElement;
   const newTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   html.setAttribute('data-theme', newTheme);
   localStorage.setItem('theme', newTheme);
-  const btn = document.getElementById('themeToggle');
-  btn.innerHTML = newTheme === 'light' ? '🌙' : '☀️';
+  document.getElementById('themeToggle').innerHTML = newTheme === 'light' ? '🌙' : '☀️';
   atualizarGraficos();
 }
+function loadTheme() { const saved = localStorage.getItem('theme') || 'dark'; document.documentElement.setAttribute('data-theme', saved); document.getElementById('themeToggle').innerHTML = saved === 'light' ? '🌙' : '☀️'; }
 
-function loadTheme() {
-  const saved = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', saved);
-  document.getElementById('themeToggle').innerHTML = saved === 'light' ? '🌙' : '☀️';
-}
-
-// SPLASH E INICIALIZAÇÃO
 function hideSplash() {
   const splash = document.getElementById('splashScreen');
   const main = document.getElementById('mainContent');
@@ -936,23 +1189,23 @@ function hideSplash() {
   setTimeout(() => {
     splash.style.display = 'none';
     main.style.display = 'block';
+    atualizarSelectCategorias();
+    atualizarVisibilidadeDizimo();
     renderComLimpeza();
     renderAgendaCompleta();
   }, 500);
 }
-
 function init() {
   loadTheme();
-  transacoes = transacoes.map(t => {
-    if (!t.data) {
-      const d = new Date(t.id);
-      return { ...t, data: d.toLocaleDateString('pt-BR'), hora: d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }) };
-    }
-    return t;
-  });
+  transacoes = transacoes.map(t => { if (!t.data) { const d = new Date(t.id); return { ...t, data: d.toLocaleDateString('pt-BR'), hora: d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }) }; } return t; });
   salvar();
   setTimeout(hideSplash, 1500);
 }
+const nomeEl = document.getElementById('nome');
+const valorEl = document.getElementById('valor');
+const tipoEl = document.getElementById('tipo');
+const categoriaEl = document.getElementById('categoria');
+const pesquisaInput = document.getElementById('pesquisa');
 init();
 </script>
 </body>
